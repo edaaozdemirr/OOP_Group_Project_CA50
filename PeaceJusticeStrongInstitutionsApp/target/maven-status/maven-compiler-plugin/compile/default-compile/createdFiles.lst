@@ -1,3 +1,4 @@
+justice\ActionGUI$3.class
 justice\AwarenessAction.class
 stronginstitutions\InfrastructurePolicyHub.class
 justice\Summarizable.class
@@ -9,6 +10,7 @@ stronginstitutions\ConsultSubmission.class
 globalPeace\Donations.class
 stronginstitutions\summarise.class
 stronginstitutions\PublicEntity.class
+justice\ActionGUI$2.class
 justice\CasesGUI.class
 stronginstitutions\InfaProject.class
 globalPeace\QuizFrame.class
@@ -25,6 +27,7 @@ main\MainDashboard.class
 stronginstitutions\EducationalAuthority.class
 globalPeace\PeaceBuilderInfoFrame.class
 justice\ReportingAction.class
+justice\CasesGUI$1.class
 stronginstitutions\InstitutionViewerFrame$1.class
 justice\ActionGUI.class
 justice\ActionSuggestion.class
