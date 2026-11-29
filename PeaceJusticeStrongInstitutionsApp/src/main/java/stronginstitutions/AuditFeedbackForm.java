@@ -182,7 +182,6 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
         nameTF = new javax.swing.JTextField();
         targetInsLbl = new javax.swing.JLabel();
         issueDisLbl = new javax.swing.JLabel();
-        dateLbl = new javax.swing.JLabel();
         targetInstBox = new javax.swing.JComboBox<>();
         jScrollPane1 = new javax.swing.JScrollPane();
         issueDisTF = new javax.swing.JTextField();
@@ -191,6 +190,8 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
         viewBtn = new javax.swing.JButton();
         clearBtn = new javax.swing.JButton();
         titleLbl = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
         MenuBar = new javax.swing.JMenuBar();
         main = new javax.swing.JMenu();
         dashboard = new javax.swing.JMenuItem();
@@ -226,8 +227,6 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
 
         issueDisLbl.setText("Issue Discription:");
 
-        dateLbl.setText("Date Submitted:");
-
         targetInstBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Department of Health", "Department of Education", "Dublin City Council", "Item 4" }));
         targetInstBox.addActionListener(this::targetInstBoxActionPerformed);
 
@@ -252,6 +251,11 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
         titleLbl.setFont(new java.awt.Font("SimSun-ExtG", 0, 18)); // NOI18N
         titleLbl.setForeground(new java.awt.Color(0, 102, 0));
         titleLbl.setText("Audit Feedback");
+
+        jLabel1.setText("Date Submitted:");
+
+        jButton1.setText("Home");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         main.setText("Main");
 
@@ -307,14 +311,6 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(60, 60, 60)
-                .addComponent(saveBtn)
-                .addGap(89, 89, 89)
-                .addComponent(viewBtn)
-                .addGap(94, 94, 94)
-                .addComponent(clearBtn)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -323,19 +319,33 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                         .addGap(29, 29, 29)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(nameLbl)
-                            .addComponent(targetInsLbl)
-                            .addComponent(issueDisLbl)
-                            .addComponent(dateLbl)
-                            .addComponent(auditLbl))
-                        .addGap(96, 96, 96)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(auditTF)
-                            .addComponent(nameTF)
-                            .addComponent(targetInstBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jScrollPane1)
-                            .addComponent(dateTF))))
-                .addGap(63, 63, 63))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(nameLbl)
+                                    .addComponent(targetInsLbl)
+                                    .addComponent(issueDisLbl)
+                                    .addComponent(auditLbl)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(10, 10, 10)
+                                        .addComponent(jLabel1)))
+                                .addGap(96, 96, 96)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(auditTF)
+                                    .addComponent(nameTF)
+                                    .addComponent(targetInstBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jScrollPane1)
+                                    .addComponent(dateTF)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(saveBtn)
+                                .addGap(205, 205, 205)
+                                .addComponent(viewBtn)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 222, Short.MAX_VALUE)
+                                .addComponent(clearBtn)))))
+                .addGap(51, 51, 51))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(21, 21, 21))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -358,17 +368,19 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(issueDisLbl)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(dateTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(dateLbl))
-                .addGap(18, 18, 18)
+                    .addComponent(jLabel1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(saveBtn)
                     .addComponent(viewBtn)
                     .addComponent(clearBtn))
-                .addGap(25, 25, 25))
+                .addGap(18, 18, 18)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(45, 45, 45))
         );
 
         pack();
@@ -517,6 +529,12 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
     
     }//GEN-LAST:event_clearBtnActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        MainDashboard mainDash = new MainDashboard();
+        mainDash.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -549,7 +567,6 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
     private javax.swing.JTextField auditTF;
     private javax.swing.JButton clearBtn;
     private javax.swing.JMenuItem dashboard;
-    private javax.swing.JLabel dateLbl;
     private javax.swing.JTextField dateTF;
     private javax.swing.JLabel discriptionLbl;
     private javax.swing.JMenuItem donations;
@@ -558,6 +575,8 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
     private javax.swing.JMenuItem info;
     private javax.swing.JLabel issueDisLbl;
     private javax.swing.JTextField issueDisTF;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JScrollPane jScrollPane1;

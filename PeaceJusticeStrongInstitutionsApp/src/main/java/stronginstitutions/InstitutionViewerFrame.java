@@ -151,8 +151,6 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
         detailsTF = new javax.swing.JTextArea();
         instituteDetailsLbl = new javax.swing.JLabel();
         activeLbl = new javax.swing.JToggleButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTextPane1 = new javax.swing.JTextPane();
         findPublicLbl = new javax.swing.JLabel();
         searchTextField = new javax.swing.JTextField();
         typesBox = new javax.swing.JComboBox<>();
@@ -160,6 +158,7 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
         ratingsBox = new javax.swing.JComboBox<>();
         searchBtn = new javax.swing.JButton();
         resetBtn = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
         MenuBar = new javax.swing.JMenuBar();
         main = new javax.swing.JMenu();
         dashboard = new javax.swing.JMenuItem();
@@ -175,6 +174,7 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
         infastructurePolicy = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(1200, 500));
 
         metricViewerTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -215,7 +215,9 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
         viewReportBtn.setText("View Full Report\n");
         viewReportBtn.addActionListener(this::viewReportBtnActionPerformed);
 
+        detailsTF.setEditable(false);
         detailsTF.setColumns(20);
+        detailsTF.setLineWrap(true);
         detailsTF.setRows(5);
         detailsTF.setText("Health Service Executive\nHealthcare Board\nRegion: Ireland\n\n\nTranparency Rating: \nResource Efficiency\nAudit Compliance\nFounded\nWebsite\nSummary\n\n\n");
         jScrollPane3.setViewportView(detailsTF);
@@ -224,9 +226,6 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
         instituteDetailsLbl.setText("Institution Details");
 
         activeLbl.setText("Active\n");
-
-        jTextPane1.setText("Recent Report Summary\n");
-        jScrollPane1.setViewportView(jTextPane1);
 
         findPublicLbl.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         findPublicLbl.setText("Find Public Institutions");
@@ -248,6 +247,9 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
 
         resetBtn.setText("Reset");
         resetBtn.addActionListener(this::resetBtnActionPerformed);
+
+        jButton1.setText("Home");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         main.setText("Main");
 
@@ -306,7 +308,7 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(titleLbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(titleLbl, javax.swing.GroupLayout.DEFAULT_SIZE, 706, Short.MAX_VALUE)
                     .addComponent(discriptionLbl)
                     .addComponent(findPublicLbl)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
@@ -333,12 +335,13 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 257, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 257, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
                         .addGap(76, 76, 76)
                         .addComponent(viewReportBtn)))
                 .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(52, 52, 52))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -370,11 +373,11 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGap(46, 46, 46)
                         .addComponent(viewReportBtn)))
-                .addGap(21, 21, 21))
+                .addGap(35, 35, 35)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16))
         );
 
         pack();
@@ -470,6 +473,12 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
         ratingsBox.setSelectedIndex(0);
         applyFilters();
     }//GEN-LAST:event_resetBtnActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        MainDashboard mainDash = new MainDashboard();
+        mainDash.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
     
     
     /**
@@ -510,12 +519,11 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
     private javax.swing.JMenuItem infastructurePolicy;
     private javax.swing.JMenuItem info;
     private javax.swing.JLabel instituteDetailsLbl;
+    private javax.swing.JButton jButton1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
-    private javax.swing.JTextPane jTextPane1;
     private javax.swing.JMenu justice;
     private javax.swing.JMenu main;
     private javax.swing.JMenuItem metricViewer;
