@@ -864,7 +864,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                         .addGap(59, 59, 59)
                         .addComponent(dateLbl))
                     .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(574, Short.MAX_VALUE))
+                .addContainerGap(576, Short.MAX_VALUE))
         );
         project1Layout.setVerticalGroup(
             project1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -940,7 +940,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                         .addGap(59, 59, 59)
                         .addComponent(dateLbl1))
                     .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(574, Short.MAX_VALUE))
+                .addContainerGap(576, Short.MAX_VALUE))
         );
         project2Layout.setVerticalGroup(
             project2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1016,7 +1016,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                         .addGap(59, 59, 59)
                         .addComponent(dateLbl2))
                     .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(574, Short.MAX_VALUE))
+                .addContainerGap(576, Short.MAX_VALUE))
         );
         project3Layout.setVerticalGroup(
             project3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1085,14 +1085,14 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addGap(34, 34, 34)
                 .addGroup(project4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(progressLbl3)
-                    .addComponent(TitleLbl3)
                     .addGroup(project4Layout.createSequentialGroup()
                         .addComponent(budgetLbl3)
                         .addGap(59, 59, 59)
                         .addComponent(dateLbl3))
+                    .addComponent(TitleLbl3)
                     .addComponent(locationLbl3)
                     .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(574, Short.MAX_VALUE))
+                .addContainerGap(576, Short.MAX_VALUE))
         );
         project4Layout.setVerticalGroup(
             project4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1116,10 +1116,6 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         );
 
         panelProjectList.add(project4);
-
-        jScrollPane1.setViewportView(panelProjectList);
-
-        panelProjects.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         projectsPagesBtn.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
@@ -1149,7 +1145,11 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addGap(27, 27, 27))
         );
 
-        panelProjects.add(projectsPagesBtn, java.awt.BorderLayout.PAGE_END);
+        panelProjectList.add(projectsPagesBtn);
+
+        jScrollPane1.setViewportView(panelProjectList);
+
+        panelProjects.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(panelProjects, java.awt.BorderLayout.CENTER);
 
@@ -1211,7 +1211,75 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     }//GEN-LAST:event_budgetBoxActionPerformed
 
     private void addBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBtnActionPerformed
-        // TODO add your handling code here:
+        String action = (String) JOptionPane.showInputDialog(
+                this, "Choose an action:", "Projects",
+                JOptionPane.PLAIN_MESSAGE, null,
+                //drop down for user to select what they want to do 
+                new String[]{"Add New Project", "Edit Budget & Status"}, "Add New Project"); //Add new is default
+        if(action == null) return;
+
+        if(action.equals("Add New Project")){
+            String title = JOptionPane.showInputDialog(this, "Project Title:"); //input project title
+            if(title == null || title.trim().isEmpty()) return;
+
+            String desc = JOptionPane.showInputDialog(this, "Description:");
+            if(desc == null || desc.trim().isEmpty()) return; //field to input description
+
+            String budgetStr = JOptionPane.showInputDialog(this, "Budget (£):", "15000000");//input for budget
+            if(budgetStr == null) return;
+
+            try{
+                //dropdown with options for the status of the project
+                double budget = Double.parseDouble(budgetStr.trim());
+                String status = (String) JOptionPane.showInputDialog(this, "Status:", "Status",
+                        JOptionPane.PLAIN_MESSAGE, null,
+                        new String[]{"On going", "Planning", "Completed", "On Hold"}, "On going");
+                //dropdown options with available locations 
+                //should they be able to add a new location??
+                String location = (String) JOptionPane.showInputDialog(this, "Location:", "Location",
+                        JOptionPane.PLAIN_MESSAGE, null,
+                        new String[]{"Kildare", "Dublin", "Galway", "Cork"}, "Dublin");
+                //dropdown with the types options
+                String type = (String) JOptionPane.showInputDialog(this, "Type:", "Type",
+                        JOptionPane.PLAIN_MESSAGE, null,
+                        new String[]{"Roads", "Bridges", "Railways", "Water"}, "Roads");
+                //dropdown for selecting the sectors 
+                //allow new sectors??
+                String sector = (String) JOptionPane.showInputDialog(this, "Sector:", "Sector",
+                        JOptionPane.PLAIN_MESSAGE, null,
+                        new String[]{"Transport", "Utilities"}, "Transport");
+                if(status == null || location == null || type == null || sector == null) return;
+                
+                //adds the new project to the ArrayList
+                masterProjects.add(new InfaProject(title.trim(), status, location, desc.trim(), type, sector, budget));
+                filtering();
+            }catch(NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Invalid budget number.");
+            }
+        } else{
+            //if editing an exsiting project
+            //only edit the status and the budget
+            if(masterProjects.isEmpty()) return;
+            InfaProject selected = (InfaProject) JOptionPane.showInputDialog(this, "Select project:", "Edit Project",
+                    JOptionPane.PLAIN_MESSAGE, null, masterProjects.toArray(), masterProjects.get(0));
+            if(selected == null) return;
+
+            String newStatus = (String) JOptionPane.showInputDialog(this, "New Status:", "Update Status",
+                    JOptionPane.PLAIN_MESSAGE, null, //dropdown with options to select new status of project
+                    new String[]{"On going", "Planning", "Completed", "On Hold"}, selected.getStatus());
+            String newBudgetStr = JOptionPane.showInputDialog(this, "New Budget (£):",
+                    String.format("%.0f", selected.getBudget()));
+            if(newStatus == null || newBudgetStr == null) return;
+
+            try{
+                selected.setStatus(newStatus);
+                selected.setBudget(Double.parseDouble(newBudgetStr.trim()));
+                filtering();
+            }catch(NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Invalid budget number.");
+            }
+        }
+    
     }//GEN-LAST:event_addBtnActionPerformed
 
     private void nav1BtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nav1BtnActionPerformed
