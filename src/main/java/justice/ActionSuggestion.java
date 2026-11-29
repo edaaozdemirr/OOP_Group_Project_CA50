@@ -40,13 +40,15 @@ public class ActionSuggestion implements Summarizable {
 
         this.problem = problem.toLowerCase().replace(" ", "_");
         this.personAction = personAction.toLowerCase();
+
         this.problemFrequency = problemFrequency.toLowerCase()
                 .replace(" ", "_");
+
         this.immediateDanger = immediateDanger;
         this.personWillingToCommunicate = personWillingToCommunicate;
         this.urgencyLevel = urgencyLevel.toLowerCase();
 
-        // Correct spelling variation from the GUI
+        // Correct spelling variation
         if (this.problem.equals("harrasment")) {
             this.problem = "harassment";
         }
@@ -88,7 +90,8 @@ public class ActionSuggestion implements Summarizable {
 
             totalScore += 1;
 
-        } else if (problemFrequency.equals("ongoing")) {
+        } else if (problemFrequency.equals("ongoing")
+                || problemFrequency.equals("repeated")) {
 
             totalScore -= 1;
         }
@@ -149,44 +152,36 @@ public class ActionSuggestion implements Summarizable {
 
     // Getter for the final decision
     public String getDecisionResult() {
-
         return decisionResult;
     }
 
     // Getter for the assessment score
     public int getTotalScore() {
-
         return totalScore;
     }
 
     // Getter methods for assessment information
     public String getProblem() {
-
         return problem;
     }
 
     public String getPersonAction() {
-
         return personAction;
     }
 
     public String getProblemFrequency() {
-
         return problemFrequency;
     }
 
     public boolean isImmediateDanger() {
-
         return immediateDanger;
     }
 
     public boolean isPersonWillingToCommunicate() {
-
         return personWillingToCommunicate;
     }
 
     public String getUrgencyLevel() {
-
         return urgencyLevel;
     }
 }

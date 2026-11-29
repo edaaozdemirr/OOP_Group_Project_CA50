@@ -3,37 +3,30 @@ package justice;
 
 public class HumanRightsCase extends Cases {
 
-    // Additional attribute specific to human rights cases
+    // Additional attribute for human rights cases
     private String rightsInvolved;
 
     // Constructor
-    public HumanRightsCase(
-            String rightsInvolved,
-            int caseId,
-            String title,
-            String category,
-            String description,
+    public HumanRightsCase(String rightsInvolved, int caseId,
+            String title, String category, String description,
             String caseLink) {
 
-        // Call the parent class constructor
         super(caseId, title, category, description, caseLink);
 
         this.rightsInvolved = rightsInvolved;
     }
 
-    // Getter method
+    // Getter
     public String getRightsInvolved() {
-
         return rightsInvolved;
     }
 
-    // Setter method
+    // Setter
     public void setRightsInvolved(String rightsInvolved) {
-
         this.rightsInvolved = rightsInvolved;
     }
 
-    // Override the parent class displayCase method
+    // Override displayCase from the parent class
     @Override
     public String displayCase() {
 
@@ -41,11 +34,12 @@ public class HumanRightsCase extends Cases {
                 + "\nRights Involved: " + rightsInvolved;
     }
 
-    // Override the parent class getSummary method
+    // Override getSummary from the parent class
     @Override
     public String getSummary() {
 
         return super.getSummary()
                 + "\nRights Involved: " + rightsInvolved;
     }
+
 }

@@ -73,7 +73,7 @@ public class Cases implements Summarizable {
                 + "\nCase Link: " + caseLink;
     }
 
-    // Implement the Summarizable interface
+    // Return a summary using the Summarizable interface
     @Override
     public String getSummary() {
 

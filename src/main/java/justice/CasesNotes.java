@@ -18,33 +18,29 @@ public class CasesNotes {
 
     // Getter methods
     public int getNoteId() {
-
         return noteId;
     }
 
     public String getNoteText() {
-
         return noteText;
     }
 
     public int getCaseId() {
-
         return caseId;
     }
 
     // Setter methods
     public void setNoteId(int noteId) {
-
         this.noteId = noteId;
     }
 
     public void setNoteText(String noteText) {
-
-        this.noteText = noteText;
+        if (noteText != null && !noteText.trim().isEmpty()) {
+            this.noteText = noteText;
+        }
     }
 
     public void setCaseId(int caseId) {
-
         this.caseId = caseId;
     }
 
@@ -59,6 +55,8 @@ public class CasesNotes {
     // Edit an existing note
     public void editNote(String newText) {
 
-        this.noteText = newText;
+        if (newText != null && !newText.trim().isEmpty()) {
+            this.noteText = newText;
+        }
     }
 }
