@@ -19,7 +19,10 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import javax.swing.JComboBox;
+import javax.swing.JTextField;
 
+//More suitable for online database connection. SO the data is updated for everyone. 
 
 /**
  *
@@ -29,6 +32,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InfrastructurePolicyHub.class.getName());
     
+    //keep the objects in memory so theUI can manipulate them
     private final ArrayList<PolicyConsult> masterPolicies = new ArrayList<>();
     //private final ArrayList<PolicyConsult> displayedPolicies = new ArrayList<>();
     private final ArrayList<ConsultSubmission> submissions = new ArrayList<>();
@@ -42,6 +46,16 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         initComponents();
         loadInitialPolicies();
         syncPolicies();
+        
+        //projects section methods 
+        loadInitialProjects();
+        //a button group so only radio button can be selected
+        policyRadionBtn.add(allStatus);
+        policyRadionBtn.add(completed);
+        policyRadionBtn.add(onGoing);
+        policyRadionBtn.add(planning);
+        policyRadionBtn.add(onHold);
+        allStatus.setSelected(true);
         
     }
     // --- POLICY CONSULTATION SECTION -- //
@@ -74,7 +88,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     //adds the policy data into the GUI cards
     private void syncPolicies(){
         if (masterPolicies.size() > 0){
-            policyTitle2.setText(masterPolicies.get(0).getTitle());
+            policyTitle1.setText(masterPolicies.get(0).getTitle());
             policyCard1.setVisible(true);
         }else{
             policyCard1.setVisible(false);
@@ -82,7 +96,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         
         //card 2
         if (masterPolicies.size() > 1){
-            policyTitle3.setText(masterPolicies.get(1).getTitle());
+            policyTitle2.setText(masterPolicies.get(1).getTitle());
             policyCard2.setVisible(true);
         }else{
             policyCard2.setVisible(false);
@@ -170,7 +184,97 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     
     // -- THE PROJECT TRACKER SECTION -- //
     
+    private void loadInitialProjects(){
+        masterProjects.clear();
+        searchedProjects.clear();
+            
+        //all the master data displayed when filters are not added
+        masterProjects.add(new InfaProject(
+            "M7 Highway Widening",
+            "On going",
+            "Kildare",
+            "Expanding dual carriageway lanes and upgrading commuter interchanges.",
+            "Roads",
+            "Transport",
+            45000000.0            
+        ));
+        masterProjects.add(new InfaProject(
+            "Liffey Pedestrian & Cycle Bridge",
+            "Planning",
+            "Dublin",
+            "New low-emission river crossing connecting north and south commuter routes.",
+            "Bridges",
+            "Transport",
+            12500000.0            
+        ));
+        masterProjects.add(new InfaProject(
+            "Western Rail Corridor Upgrade",
+            "Completed",
+            "Galway",
+            "Track modernization, signaling automation, and station accessibility upgrades.",
+            "Railways",
+            "Transport",
+            82000000.0            
+        ));
+        masterProjects.add(new InfaProject(
+            "Regional Water Treatment Plant",
+            "On Hold",
+            "Cork",
+            "Upgrading filtration capacity to serve 120,000 additional households.",
+            "Water",
+            "Utilities",
+            28000000.0            
+        ));
+        searchedProjects.addAll(masterProjects);
+        syncProjectCards();
+    }
     
+    private void syncProjectCards(){
+        if (searchedProjects.size() > 0){
+            InfaProject p = searchedProjects.get(0);
+            progressLbl.setText(p.getStatus());
+            TitleLbl.setText(p.getTitle());
+            locationLbl.setText(p.getLocation());
+            descriptionArea.setText(p.getDescription());
+            project1.setVisible(true);
+        }else{
+            project1.setVisible(false);
+        }
+        if(searchedProjects.size() > 1){
+            InfaProject p = searchedProjects.get(1);
+            progressLbl1.setText(p.getStatus());
+            TitleLbl1.setText(p.getTitle());
+            locationLbl1.setText(p.getLocation());
+            descriptionArea1.setText(p.getDescription());
+            project2.setVisible(true);
+        }else{
+            project2.setVisible(false);
+        }
+        if(searchedProjects.size() > 2){
+            InfaProject p = searchedProjects.get(2);
+            progressLbl2.setText(p.getStatus());
+            TitleLbl2.setText(p.getTitle());
+            locationLbl2.setText(p.getLocation());
+            descriptionArea2.setText(p.getDescription());
+            project3.setVisible(true);
+        }else{
+            project3.setVisible(false);
+        }
+        if(searchedProjects.size() > 3){
+            InfaProject p = searchedProjects.get(3);
+            progressLbl3.setText(p.getStatus());
+            TitleLbl3.setText(p.getTitle());
+            locationLbl3.setText(p.getLocation());
+            descriptionArea3.setText(p.getDescription());
+            project4.setVisible(true);
+        }else{
+            project4.setVisible(false);
+        }
+        
+        panelProjectList.revalidate();
+        panelProjectList.repaint();
+        
+    }
     
     private void filtering(){
         searchedProjects.clear();
@@ -217,15 +321,20 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
             
             boolean matchesLocation = selectedLocation.isEmpty() || selectedLocation.equals("All Locations") || project.getLocation().equalsIgnoreCase(selectedLocation);
             
-            boolean matchesBudget = selectedBudget.isEmpty() || selectedBudget.equals("All Budgets") || project.getBudget().equalsIgnoreCase(selectedBudget);
-            
+            double budget = project.getBudget();
+            boolean matchesBudget = selectedBudget.isEmpty()
+            || selectedBudget.equals("All Budgets")
+            || (selectedBudget.equals("Under €20M") && budget < 20000000.0)
+            || (selectedBudget.equals("€20M - €50M") && budget >= 20000000.0 && budget <= 50000000.0)
+            || (selectedBudget.equals("Over €50M") && budget > 50000000.0);
             boolean matchesStatus = selectedStatus.isEmpty() || selectedStatus.equals("All Status") || project.getStatus().equalsIgnoreCase(selectedStatus);
             
             
-            if(matchesType && matchesSector && matchesLocation && matchesBudget && matchesStatus){
+            if(matchesType && matchesSector && matchesLocation && matchesBudget &&  matchesStatus){
                 searchedProjects.add(project);
             }
         }
+        syncProjectCards();
     }
     
     // -- END OF PROJECT TRACKER SECTION  -- //
@@ -264,9 +373,11 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         applyFiltersBtn = new javax.swing.JButton();
         clearBtn = new javax.swing.JButton();
         panelFooter = new javax.swing.JPanel();
+        jButton1 = new javax.swing.JButton();
         panelPolicy = new javax.swing.JPanel();
         policyHeader = new javax.swing.JPanel();
         policyLbl = new javax.swing.JLabel();
+        deleteBtn = new javax.swing.JButton();
         policyScroll = new javax.swing.JScrollPane();
         consultationPanel = new javax.swing.JPanel();
         policyCard1 = new javax.swing.JPanel();
@@ -284,7 +395,6 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         titleLbl2 = new javax.swing.JLabel();
         policyTitle3 = new javax.swing.JLabel();
         policyParticipateBtn2 = new javax.swing.JButton();
-        deleteBtn = new javax.swing.JButton();
         panelProjects = new javax.swing.JPanel();
         headerPanel = new javax.swing.JPanel();
         infasLbl = new javax.swing.JLabel();
@@ -360,7 +470,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         sectorsLbl.setText("Sectors");
 
-        sectorsDropdown.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        sectorsDropdown.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Sectors", "Transport", "Utilities", " " }));
 
         statusLbl.setText("Status");
 
@@ -376,11 +486,11 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         filterLocationLbl.setText("Location");
 
-        locationBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        locationBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Locations", "Kildare", "Dublin", "Galway", "Cork" }));
 
         filterBudgetLbl.setText("Budget");
 
-        budgetBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        budgetBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Budgets", "Under £20M", "£20M - £50M", "Over £50M" }));
         budgetBox.addActionListener(this::budgetBoxActionPerformed);
 
         addBtn.setText("Add Project");
@@ -473,15 +583,24 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         panelFooter.setBackground(new java.awt.Color(204, 255, 255));
         panelFooter.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
+        jButton1.setText("Home");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
         javax.swing.GroupLayout panelFooterLayout = new javax.swing.GroupLayout(panelFooter);
         panelFooter.setLayout(panelFooterLayout);
         panelFooterLayout.setHorizontalGroup(
             panelFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1379, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelFooterLayout.createSequentialGroup()
+                .addContainerGap(1206, Short.MAX_VALUE)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(111, 111, 111))
         );
         panelFooterLayout.setVerticalGroup(
             panelFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
+            .addGroup(panelFooterLayout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(42, Short.MAX_VALUE))
         );
 
         getContentPane().add(panelFooter, java.awt.BorderLayout.PAGE_END);
@@ -490,21 +609,28 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         policyLbl.setText("Policy Consultations");
 
+        deleteBtn.setText("Delete Policy");
+        deleteBtn.addActionListener(this::deleteBtnActionPerformed);
+
         javax.swing.GroupLayout policyHeaderLayout = new javax.swing.GroupLayout(policyHeader);
         policyHeader.setLayout(policyHeaderLayout);
         policyHeaderLayout.setHorizontalGroup(
             policyHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, policyHeaderLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(policyLbl)
-                .addGap(25, 25, 25))
+                .addGroup(policyHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(policyLbl)
+                    .addComponent(deleteBtn))
+                .addGap(57, 57, 57))
         );
         policyHeaderLayout.setVerticalGroup(
             policyHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(policyHeaderLayout.createSequentialGroup()
-                .addGap(42, 42, 42)
+                .addGap(35, 35, 35)
                 .addComponent(policyLbl)
-                .addContainerGap(42, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(deleteBtn)
+                .addContainerGap(14, Short.MAX_VALUE))
         );
 
         consultationPanel.setLayout(new javax.swing.BoxLayout(consultationPanel, javax.swing.BoxLayout.Y_AXIS));
@@ -527,7 +653,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addGroup(policyCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(policyCard1Layout.createSequentialGroup()
                         .addComponent(openLbl)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 57, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 90, Short.MAX_VALUE)
                         .addComponent(titleLbl))
                     .addGroup(policyCard1Layout.createSequentialGroup()
                         .addGap(5, 5, 5)
@@ -573,7 +699,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addGroup(policyCard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(policyCard2Layout.createSequentialGroup()
                         .addComponent(openLbl1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 57, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 90, Short.MAX_VALUE)
                         .addComponent(titleLbl1))
                     .addGroup(policyCard2Layout.createSequentialGroup()
                         .addGap(5, 5, 5)
@@ -596,7 +722,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addComponent(policyTitle2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(policyParticipateBtn1)
-                .addContainerGap(41, Short.MAX_VALUE))
+                .addContainerGap(19, Short.MAX_VALUE))
         );
 
         consultationPanel.add(policyCard2);
@@ -610,8 +736,6 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         policyParticipateBtn2.setText("Participate Now");
         policyParticipateBtn2.addActionListener(this::policyParticipateBtn2ActionPerformed);
 
-        deleteBtn.setText("Delete Policy");
-
         javax.swing.GroupLayout policyCard3Layout = new javax.swing.GroupLayout(policyCard3);
         policyCard3.setLayout(policyCard3Layout);
         policyCard3Layout.setHorizontalGroup(
@@ -621,7 +745,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addGroup(policyCard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(policyCard3Layout.createSequentialGroup()
                         .addComponent(openLbl2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 57, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 90, Short.MAX_VALUE)
                         .addComponent(titleLbl2))
                     .addGroup(policyCard3Layout.createSequentialGroup()
                         .addGap(5, 5, 5)
@@ -632,10 +756,6 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                             .addComponent(policyTitle3))
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
-            .addGroup(policyCard3Layout.createSequentialGroup()
-                .addGap(42, 42, 42)
-                .addComponent(deleteBtn)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         policyCard3Layout.setVerticalGroup(
             policyCard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -648,9 +768,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addComponent(policyTitle3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(policyParticipateBtn2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(deleteBtn)
-                .addContainerGap(527, Short.MAX_VALUE))
+                .addContainerGap(584, Short.MAX_VALUE))
         );
 
         consultationPanel.add(policyCard3);
@@ -691,7 +809,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
             .addGroup(headerPanelLayout.createSequentialGroup()
                 .addGap(17, 17, 17)
                 .addComponent(infasLbl)
-                .addContainerGap(879, Short.MAX_VALUE))
+                .addContainerGap(881, Short.MAX_VALUE))
         );
         headerPanelLayout.setVerticalGroup(
             headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -733,7 +851,9 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         dateLbl.setText("Date");
 
+        descriptionArea.setEditable(false);
         descriptionArea.setColumns(20);
+        descriptionArea.setLineWrap(true);
         descriptionArea.setRows(5);
         jScrollPane3.setViewportView(descriptionArea);
 
@@ -754,7 +874,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                         .addGap(59, 59, 59)
                         .addComponent(dateLbl))
                     .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(574, Short.MAX_VALUE))
+                .addContainerGap(576, Short.MAX_VALUE))
         );
         project1Layout.setVerticalGroup(
             project1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -807,7 +927,9 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         dateLbl1.setText("Date");
 
+        descriptionArea1.setEditable(false);
         descriptionArea1.setColumns(20);
+        descriptionArea1.setLineWrap(true);
         descriptionArea1.setRows(5);
         jScrollPane4.setViewportView(descriptionArea1);
 
@@ -828,7 +950,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                         .addGap(59, 59, 59)
                         .addComponent(dateLbl1))
                     .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(574, Short.MAX_VALUE))
+                .addContainerGap(576, Short.MAX_VALUE))
         );
         project2Layout.setVerticalGroup(
             project2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -881,7 +1003,9 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         dateLbl2.setText("Date");
 
+        descriptionArea2.setEditable(false);
         descriptionArea2.setColumns(20);
+        descriptionArea2.setLineWrap(true);
         descriptionArea2.setRows(5);
         jScrollPane5.setViewportView(descriptionArea2);
 
@@ -902,7 +1026,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                         .addGap(59, 59, 59)
                         .addComponent(dateLbl2))
                     .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(574, Short.MAX_VALUE))
+                .addContainerGap(576, Short.MAX_VALUE))
         );
         project3Layout.setVerticalGroup(
             project3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -955,7 +1079,9 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         dateLbl3.setText("Date");
 
+        descriptionArea3.setEditable(false);
         descriptionArea3.setColumns(20);
+        descriptionArea3.setLineWrap(true);
         descriptionArea3.setRows(5);
         jScrollPane6.setViewportView(descriptionArea3);
 
@@ -969,14 +1095,14 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addGap(34, 34, 34)
                 .addGroup(project4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(progressLbl3)
-                    .addComponent(TitleLbl3)
                     .addGroup(project4Layout.createSequentialGroup()
                         .addComponent(budgetLbl3)
                         .addGap(59, 59, 59)
                         .addComponent(dateLbl3))
+                    .addComponent(TitleLbl3)
                     .addComponent(locationLbl3)
                     .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(574, Short.MAX_VALUE))
+                .addContainerGap(576, Short.MAX_VALUE))
         );
         project4Layout.setVerticalGroup(
             project4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1000,10 +1126,6 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         );
 
         panelProjectList.add(project4);
-
-        jScrollPane1.setViewportView(panelProjectList);
-
-        panelProjects.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         projectsPagesBtn.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
@@ -1033,7 +1155,11 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addGap(27, 27, 27))
         );
 
-        panelProjects.add(projectsPagesBtn, java.awt.BorderLayout.PAGE_END);
+        panelProjectList.add(projectsPagesBtn);
+
+        jScrollPane1.setViewportView(panelProjectList);
+
+        panelProjects.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(panelProjects, java.awt.BorderLayout.CENTER);
 
@@ -1095,7 +1221,75 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     }//GEN-LAST:event_budgetBoxActionPerformed
 
     private void addBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBtnActionPerformed
-        // TODO add your handling code here:
+        String action = (String) JOptionPane.showInputDialog(
+                this, "Choose an action:", "Projects",
+                JOptionPane.PLAIN_MESSAGE, null,
+                //drop down for user to select what they want to do 
+                new String[]{"Add New Project", "Edit Budget & Status"}, "Add New Project"); //Add new is default
+        if(action == null) return;
+
+        if(action.equals("Add New Project")){
+            String title = JOptionPane.showInputDialog(this, "Project Title:"); //input project title
+            if(title == null || title.trim().isEmpty()) return;
+
+            String desc = JOptionPane.showInputDialog(this, "Description:");
+            if(desc == null || desc.trim().isEmpty()) return; //field to input description
+
+            String budgetStr = JOptionPane.showInputDialog(this, "Budget (£):", "15000000");//input for budget
+            if(budgetStr == null) return;
+
+            try{
+                //dropdown with options for the status of the project
+                double budget = Double.parseDouble(budgetStr.trim());
+                String status = (String) JOptionPane.showInputDialog(this, "Status:", "Status",
+                        JOptionPane.PLAIN_MESSAGE, null,
+                        new String[]{"On going", "Planning", "Completed", "On Hold"}, "On going");
+                //dropdown options with available locations 
+                //should they be able to add a new location??
+                String location = (String) JOptionPane.showInputDialog(this, "Location:", "Location",
+                        JOptionPane.PLAIN_MESSAGE, null,
+                        new String[]{"Kildare", "Dublin", "Galway", "Cork"}, "Dublin");
+                //dropdown with the types options
+                String type = (String) JOptionPane.showInputDialog(this, "Type:", "Type",
+                        JOptionPane.PLAIN_MESSAGE, null,
+                        new String[]{"Roads", "Bridges", "Railways", "Water"}, "Roads");
+                //dropdown for selecting the sectors 
+                //allow new sectors??
+                String sector = (String) JOptionPane.showInputDialog(this, "Sector:", "Sector",
+                        JOptionPane.PLAIN_MESSAGE, null,
+                        new String[]{"Transport", "Utilities"}, "Transport");
+                if(status == null || location == null || type == null || sector == null) return;
+                
+                //adds the new project to the ArrayList
+                masterProjects.add(new InfaProject(title.trim(), status, location, desc.trim(), type, sector, budget));
+                filtering();
+            }catch(NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Invalid budget number.");
+            }
+        } else{
+            //if editing an exsiting project
+            //only edit the status and the budget
+            if(masterProjects.isEmpty()) return;
+            InfaProject selected = (InfaProject) JOptionPane.showInputDialog(this, "Select project:", "Edit Project",
+                    JOptionPane.PLAIN_MESSAGE, null, masterProjects.toArray(), masterProjects.get(0));
+            if(selected == null) return;
+
+            String newStatus = (String) JOptionPane.showInputDialog(this, "New Status:", "Update Status",
+                    JOptionPane.PLAIN_MESSAGE, null, //dropdown with options to select new status of project
+                    new String[]{"On going", "Planning", "Completed", "On Hold"}, selected.getStatus());
+            String newBudgetStr = JOptionPane.showInputDialog(this, "New Budget (£):",
+                    String.format("%.0f", selected.getBudget()));
+            if(newStatus == null || newBudgetStr == null) return;
+
+            try{
+                selected.setStatus(newStatus);
+                selected.setBudget(Double.parseDouble(newBudgetStr.trim()));
+                filtering();
+            }catch(NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Invalid budget number.");
+            }
+        }
+    
     }//GEN-LAST:event_addBtnActionPerformed
 
     private void nav1BtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nav1BtnActionPerformed
@@ -1185,6 +1379,42 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         allStatus.setSelected(true);
         filtering();
     }//GEN-LAST:event_clearBtnActionPerformed
+    
+    //why are u dissapearing??
+    private void deleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBtnActionPerformed
+        if(masterPolicies.isEmpty()){
+            JOptionPane.showMessageDialog(this, "There are no polices to delete");
+            
+        }
+        
+        //convert the array list into a plain array
+        //JOptionPane excepts an array object for dropdowns
+        PolicyConsult[] policyArray = masterPolicies.toArray(new PolicyConsult[0]); //fit the size of masterPolicies
+        PolicyConsult selected = (PolicyConsult) JOptionPane.showInputDialog(
+                //set the parent component for the pop up 
+                //center over the window and block intercation until dismissed.
+                this,
+                "Selcted a Policy to remove:",
+                "Delete Policy",
+                JOptionPane.WARNING_MESSAGE,
+                //using default Swing icon
+                null,
+                //present the user with the list of choices
+                policyArray,
+                policyArray[0]                
+        );
+        if (selected != null){
+            masterPolicies.remove(selected);
+            syncPolicies();
+            JOptionPane.showMessageDialog(this, "Removed Policy: " + selected.getTitle());
+        }
+    }//GEN-LAST:event_deleteBtnActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        MainDashboard mainDash = new MainDashboard();
+        mainDash.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
     // -- END OF BUTTONS FOR POLCIY CONSULT SECTION -- //
     /**
      * @param args the command line arguments
@@ -1252,6 +1482,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     private javax.swing.JLabel infasLbl;
     private javax.swing.JMenuItem infastructurePolicy;
     private javax.swing.JMenuItem info;
+    private javax.swing.JButton jButton1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JScrollPane jScrollPane1;
