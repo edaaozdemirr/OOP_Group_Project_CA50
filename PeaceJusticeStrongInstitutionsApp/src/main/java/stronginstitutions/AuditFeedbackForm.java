@@ -9,6 +9,20 @@ import justice.ActionGUI;
 import justice.CasesGUI;
 import main.MainDashboard;
 
+//full functionality imports
+import java.io.BufferedReader; //needed for file reading
+import java.io.BufferedWriter; //file writing
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+//JOptionPane pop up for file handling.
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+
 /**
  *
  * @author Menomi
@@ -16,13 +30,142 @@ import main.MainDashboard;
 public class AuditFeedbackForm extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AuditFeedbackForm.class.getName());
-
+    //keep the objects in memory so theUI can manipulate them
+    private final ArrayList<AuditFeedback> feedbackList = new ArrayList<>();
+    //used for saving feedback into the file (keep the work persistant)
+    private static final String FEEDBACK_STORAGE_FILE = "audit_feedback.txt";
     /**
      * Creates new form AuditFeedbackForm
      */
     public AuditFeedbackForm() {
         initComponents();
+        //calls the method to load the existing records
+        loadFeedbackFromFile();
     }
+    
+    // Read current form fields into AuditFeedback object (ArrayList)
+    private AuditFeedback readCurrentFormInput() {
+        String id = auditTF.getText().trim();
+        String name = nameTF.getText().trim();
+        String institution = targetInstBox.getSelectedItem() != null
+                ? targetInstBox.getSelectedItem().toString().trim() : "";
+        String description = issueDisTF.getText().trim();
+        String date = dateTF.getText().trim();
+        return new AuditFeedback(id, name, institution, description, date);
+    }
+    //chaeck to see if user has typed anything into the form fields (exclude the date placeholder)
+    private boolean hasCurrentInput(AuditFeedback item) {
+        return !item.getAuditId().isEmpty()
+                || !item.getCitizenName().isEmpty()
+                || !item.getIssueDescription().isEmpty()
+                || (!item.getDateSubmitted().isEmpty() && !item.getDateSubmitted().equals("DD-MM-YYYY")); // need a better way to show format
+    }
+    // Write full ArrayList to local file 
+    //Ensure FILE PERSISTENCE. The method is called when saving and after deleting a record so the file is updated.  
+    private void saveFeedbackListToFile() {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FEEDBACK_STORAGE_FILE))) {
+            for (AuditFeedback item : feedbackList) {
+                writer.write(escapePipe(item.getAuditId()) + "|"
+                        + escapePipe(item.getCitizenName()) + "|"
+                        + escapePipe(item.getTargetInstitution()) + "|"
+                        + escapePipe(item.getIssueDescription()) + "|"
+                        + escapePipe(item.getDateSubmitted()));
+                writer.newLine();
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error saving feedback file: " + ex.getMessage(),
+                    "File Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+    // Load previous entries from local file when building
+    //reads all of FEEDBACK_STORAGE_FILE to the ArrayList. (Line by line)
+    private void loadFeedbackFromFile() {
+        feedbackList.clear();
+        File file = new File(FEEDBACK_STORAGE_FILE);
+        if (!file.exists()) {
+            return;
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split("\\|", 5);
+                if (parts.length == 5) {
+                    feedbackList.add(new AuditFeedback(parts[0], parts[1], parts[2], parts[3], parts[4]));
+                }
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error loading feedback file: " + ex.getMessage(),
+                    "File Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+    //Delete a record from the ArrayList and rewrite the file
+    private void deleteSelectedFeedbackFromFile() {
+        if (feedbackList.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "There are no saved records to delete.");
+            return;
+        }
+
+        AuditFeedback[] items = feedbackList.toArray(new AuditFeedback[0]);
+        //JOptionPane pop up dropdown to select the record to be deleted.
+        AuditFeedback selected = (AuditFeedback) JOptionPane.showInputDialog(
+                this,
+                "Select a feedback entry to delete permanently:",
+                "Delete Feedback Record",
+                JOptionPane.WARNING_MESSAGE,
+                null,
+                items,
+                items[0]
+        );
+
+        if (selected != null) {
+            feedbackList.remove(selected);
+            //rewrite the file so the deleted record is reflected
+            saveFeedbackListToFile();
+            JOptionPane.showMessageDialog(this, "Deleted record: " + selected.getAuditId());
+        }
+    }
+    // Download all saved inputs + current unsaved form input to a chosen file
+    //private void downloadFeedbackIncludingCurrentInput() {
+        //JFileChooser chooser = new JFileChooser();
+        //chooser.setSelectedFile(new File("audit_feedback_export.txt"));
+
+        //if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+            //File targetFile = chooser.getSelectedFile();
+            //StringBuilder report = new StringBuilder();
+            //report.append("=== SAVED AUDIT FEEDBACK ===\n\n");
+
+            //for (AuditFeedback item : feedbackList) {
+                //report.append(item.toFormattedBlock());
+            //}
+
+            //AuditFeedback current = readCurrentFormInput();
+            //if (hasCurrentInput(current)) {
+                //report.append("\n=== CURRENT FORM INPUT ===\n\n");
+                //report.append(current.toFormattedBlock());
+            //}
+
+            //try (BufferedWriter writer = new BufferedWriter(new FileWriter(targetFile))) {
+                //writer.write(report.toString());
+                //JOptionPane.showMessageDialog(this, "Exported feedback to:\n" + targetFile.getAbsolutePath());
+            //}catch (IOException ex) {
+                //JOptionPane.showMessageDialog(
+                        //this,
+                        //"Failed to download file: " + ex.getMessage(),
+                        //"Export Error",
+                        //JOptionPane.ERROR_MESSAGE
+                //);
+            //}
+        //}
+    //}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -104,6 +247,7 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
 
         clearBtn.setBackground(new java.awt.Color(66, 77, 224));
         clearBtn.setText("Clear\n");
+        clearBtn.addActionListener(this::clearBtnActionPerformed);
 
         titleLbl.setBackground(new java.awt.Color(0, 51, 153));
         titleLbl.setFont(new java.awt.Font("SimSun-ExtG", 0, 18)); // NOI18N
@@ -248,11 +392,62 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
     }//GEN-LAST:event_dateTFActionPerformed
 
     private void saveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveBtnActionPerformed
-        // TODO add your handling code here:
+        AuditFeedback entry = readCurrentFormInput();
+        if (entry.getAuditId().isEmpty() || entry.getCitizenName().isEmpty() || entry.getIssueDescription().isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please fill in Audit ID, Citizen Name, and Issue Description before saving.",
+                    "Missing Information",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        feedbackList.add(entry);
+        saveFeedbackListToFile();
+        JOptionPane.showMessageDialog(this, "Audit feedback saved.");
+    
     }//GEN-LAST:event_saveBtnActionPerformed
 
     private void viewBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewBtnActionPerformed
-        // TODO add your handling code here:
+        //calls the method when view/display button is pressed ( show all the entries)
+        loadFeedbackFromFile();
+        
+        //to display msg if the ArrayList is empty
+        StringBuilder sb = new StringBuilder();
+        if (feedbackList.isEmpty()) {
+            sb.append("No saved audit feedback records yet.\n");
+        } else {
+            for (AuditFeedback item : feedbackList) {
+                sb.append(item.toFormattedBlock()); // is not empty the StringBuilder is appended with the information
+            }
+        }
+        
+        //JOptionPane pop up
+        JTextArea viewArea = new JTextArea(sb.toString(), 16, 52);
+        viewArea.setEditable(false);
+        viewArea.setLineWrap(true);
+        viewArea.setWrapStyleWord(true);
+
+        Object[] options = {"Close", "Delete Entry"};
+        int choice = JOptionPane.showOptionDialog(
+                this,
+                new JScrollPane(viewArea),
+                "Saved Audit Feedback (" + feedbackList.size() + " records)",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.INFORMATION_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
+
+        if (choice == 1) {
+            //calls delete methods if user's choice is 1 (delete button)
+            deleteSelectedFeedbackFromFile();
+        } //else if (choice == 2) {
+            //calls the download method if users choice is 2 (download button)
+            //downloadFeedbackIncludingCurrentInput();
+        //}
     }//GEN-LAST:event_viewBtnActionPerformed
 
     private void donationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_donationsActionPerformed
@@ -303,6 +498,25 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
         mainDash.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_dashboardActionPerformed
+    
+    //Clears the form input fields (adds the date format back)
+    private void clearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBtnActionPerformed
+        auditTF.setText("");
+        nameTF.setText("");
+        if (targetInstBox.getItemCount() > 0) {
+            targetInstBox.setSelectedIndex(0);
+        }
+        issueDisTF.setText("");
+        dateTF.setText("DD-MM-YYYY");
+    }
+
+    private String escapePipe(String text) {
+        if (text == null) {
+            return "";
+        }
+        return text.replace("\r\n", " ").replace("\n", " ").replace("|", "/");
+    
+    }//GEN-LAST:event_clearBtnActionPerformed
 
     /**
      * @param args the command line arguments

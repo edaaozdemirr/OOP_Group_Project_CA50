@@ -29,6 +29,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InfrastructurePolicyHub.class.getName());
     
+    //keep the objects in memory so theUI can manipulate them
     private final ArrayList<PolicyConsult> masterPolicies = new ArrayList<>();
     //private final ArrayList<PolicyConsult> displayedPolicies = new ArrayList<>();
     private final ArrayList<ConsultSubmission> submissions = new ArrayList<>();
@@ -170,7 +171,60 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     
     // -- THE PROJECT TRACKER SECTION -- //
     
+    private void loadInitialProjects(){
+        masterProjects.clear();
+        searchedProjects.clear();
+            
+        //all the master data displayed when filters are not added
+        masterProjects.add(new InfaProject(
+            "M7 Highway Widening",
+            "On going",
+            "Kildare",
+            "Expanding dual carriageway lanes and upgrading commuter interchanges.",
+            "Roads",
+            "Transport",
+            45000000.0            
+        ));
+        masterProjects.add(new InfaProject(
+            "Liffey Pedestrian & Cycle Bridge",
+            "Planning",
+            "Dublin",
+            "New low-emission river crossing connecting north and south commuter routes.",
+            "Bridges",
+            "Transport",
+            12500000.0            
+        ));
+        masterProjects.add(new InfaProject(
+            "Western Rail Corridor Upgrade",
+            "Completed",
+            "Galway",
+            "Track modernization, signaling automation, and station accessibility upgrades.",
+            "Railways",
+            "Transport",
+            82000000.0            
+        ));
+        masterProjects.add(new InfaProject(
+            "Regional Water Treatment Plant",
+            "On Hold",
+            "Cork",
+            "Upgrading filtration capacity to serve 120,000 additional households.",
+            "Water",
+            "Utilities",
+            28000000.0            
+        ));
+        searchedProjects.addAll(masterProjects);
+        syncProjectCards();
+    }
     
+    private void syncProjectCards(){
+        if (searchedProjects.size() > 0){
+            InfaProject p = searchedProjects.get(0);
+            progressLbl.setText(p.getStatus());
+            TitleLbl.setText(p.getTitle());
+            
+        }
+        
+    }
     
     private void filtering(){
         searchedProjects.clear();
@@ -217,12 +271,12 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
             
             boolean matchesLocation = selectedLocation.isEmpty() || selectedLocation.equals("All Locations") || project.getLocation().equalsIgnoreCase(selectedLocation);
             
-            boolean matchesBudget = selectedBudget.isEmpty() || selectedBudget.equals("All Budgets") || project.getBudget().equalsIgnoreCase(selectedBudget);
+            //boolean matchesBudget = selectedBudget.isEmpty() || selectedBudget.equals("All Budgets") || project.getBudget().equalsIgnoreCase(selectedBudget);
             
             boolean matchesStatus = selectedStatus.isEmpty() || selectedStatus.equals("All Status") || project.getStatus().equalsIgnoreCase(selectedStatus);
             
             
-            if(matchesType && matchesSector && matchesLocation && matchesBudget && matchesStatus){
+            if(matchesType && matchesSector && matchesLocation &&  matchesStatus){
                 searchedProjects.add(project);
             }
         }
