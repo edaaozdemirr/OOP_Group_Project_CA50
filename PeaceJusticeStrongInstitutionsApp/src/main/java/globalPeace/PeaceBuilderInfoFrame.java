@@ -47,6 +47,7 @@ public class PeaceBuilderInfoFrame extends javax.swing.JFrame {
         jTextArea4 = new javax.swing.JTextArea();
         jButton1 = new javax.swing.JButton();
         HomeBtn = new javax.swing.JButton();
+        donationBtn = new javax.swing.JButton();
         MenuBar = new javax.swing.JMenuBar();
         main = new javax.swing.JMenu();
         dashboard = new javax.swing.JMenuItem();
@@ -63,6 +64,7 @@ public class PeaceBuilderInfoFrame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 204, 255));
+        setPreferredSize(new java.awt.Dimension(1200, 800));
 
         Title.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         Title.setText("World Peace contributor's");
@@ -70,6 +72,7 @@ public class PeaceBuilderInfoFrame extends javax.swing.JFrame {
         Henry_Dunant.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         Henry_Dunant.setText("Henry Dunant");
 
+        jTextArea1.setEditable(false);
         jTextArea1.setColumns(20);
         jTextArea1.setLineWrap(true);
         jTextArea1.setRows(5);
@@ -83,6 +86,7 @@ public class PeaceBuilderInfoFrame extends javax.swing.JFrame {
         MCM.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         MCM.setText("Maria Corina Machado");
 
+        jTextArea2.setEditable(false);
         jTextArea2.setColumns(20);
         jTextArea2.setLineWrap(true);
         jTextArea2.setRows(5);
@@ -90,6 +94,7 @@ public class PeaceBuilderInfoFrame extends javax.swing.JFrame {
         jTextArea2.setWrapStyleWord(true);
         jScrollPane2.setViewportView(jTextArea2);
 
+        jTextArea4.setEditable(false);
         jTextArea4.setColumns(20);
         jTextArea4.setLineWrap(true);
         jTextArea4.setRows(5);
@@ -102,6 +107,9 @@ public class PeaceBuilderInfoFrame extends javax.swing.JFrame {
 
         HomeBtn.setText("Home");
         HomeBtn.addActionListener(this::HomeBtnActionPerformed);
+
+        donationBtn.setText("Donation");
+        donationBtn.addActionListener(this::donationBtnActionPerformed);
 
         main.setText("Main");
 
@@ -164,13 +172,9 @@ public class PeaceBuilderInfoFrame extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(Navi_Pillay)
                             .addComponent(MCM))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addContainerGap(1008, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(HomeBtn)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(jScrollPane4, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING)
@@ -180,8 +184,16 @@ public class PeaceBuilderInfoFrame extends javax.swing.JFrame {
                                         .addGap(81, 81, 81)
                                         .addComponent(Title))
                                     .addComponent(Henry_Dunant, javax.swing.GroupLayout.Alignment.LEADING))
-                                .addGap(0, 61, Short.MAX_VALUE)))
-                        .addGap(22, 22, 22))))
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addGap(22, 22, 22))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(donationBtn)
+                        .addGap(18, 18, 18)
+                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(HomeBtn)
+                        .addGap(14, 14, 14))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -198,13 +210,18 @@ public class PeaceBuilderInfoFrame extends javax.swing.JFrame {
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(35, 35, 35)
                 .addComponent(MCM)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(HomeBtn))
-                .addContainerGap())
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 232, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(HomeBtn)
+                            .addComponent(jButton1)
+                            .addComponent(donationBtn))
+                        .addGap(14, 14, 14))))
         );
 
         pack();
@@ -273,6 +290,11 @@ public class PeaceBuilderInfoFrame extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_infastructurePolicyActionPerformed
 
+    private void donationBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_donationBtnActionPerformed
+    new Donations().setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_donationBtnActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -307,6 +329,7 @@ public class PeaceBuilderInfoFrame extends javax.swing.JFrame {
     private javax.swing.JLabel Title;
     private javax.swing.JMenuItem auditFeedback;
     private javax.swing.JMenuItem dashboard;
+    private javax.swing.JButton donationBtn;
     private javax.swing.JMenuItem donations;
     private javax.swing.JMenu globalPeace;
     private javax.swing.JMenuItem infastructurePolicy;

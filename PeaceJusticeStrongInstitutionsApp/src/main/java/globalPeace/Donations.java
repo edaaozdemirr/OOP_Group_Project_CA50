@@ -4,12 +4,14 @@
  */
 package globalPeace;
 
+
 import main.MainDashboard;
 import stronginstitutions.InstitutionViewerFrame;
 import stronginstitutions.AuditFeedbackForm;
 import stronginstitutions.InfrastructurePolicyHub;
 import justice.ActionGUI;
 import justice.CasesGUI;
+
 
 /**
  *
@@ -18,10 +20,7 @@ import justice.CasesGUI;
 public class Donations extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Donations.class.getName());
-
-    /**
-     * Creates new form Donations
-     */
+    
     public Donations() {
         initComponents();
         
@@ -48,6 +47,8 @@ public class Donations extends javax.swing.JFrame {
         Submit = new javax.swing.JButton();
         message = new javax.swing.JLabel();
         HomeBtn = new javax.swing.JButton();
+        toQuiz = new javax.swing.JButton();
+        infoBtn = new javax.swing.JButton();
         MenuBar = new javax.swing.JMenuBar();
         main = new javax.swing.JMenu();
         dashboard = new javax.swing.JMenuItem();
@@ -64,20 +65,31 @@ public class Donations extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jTextArea1.setEditable(false);
         jTextArea1.setColumns(20);
+        jTextArea1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextArea1.setLineWrap(true);
         jTextArea1.setRows(5);
         jTextArea1.setText("Your contributions directly support initiatives that build peaceful communities and foster long-term stability under SDG Goal 16. Every donation funds grassroots educational workshops and conflict resolution training designed to prevent violence. Giving today is a direct investment in stronger institutions, justice, and a safer future for vulnerable populations. Thank you for partnering with us to create lasting positive change.");
         jTextArea1.setWrapStyleWord(true);
         jScrollPane1.setViewportView(jTextArea1);
 
+        Name.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         Name.setText("Full name");
 
+        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+
+        DOB.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         DOB.setText("Date of birth");
+
+        jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
 
         jLabel1.setText("DD/MM/YYYY");
 
+        Amount.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         Amount.setText("Donation amount");
+
+        jTextField3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
 
         jLabel2.setText("$USD");
 
@@ -86,6 +98,12 @@ public class Donations extends javax.swing.JFrame {
 
         HomeBtn.setText("Home");
         HomeBtn.addActionListener(this::HomeBtnActionPerformed);
+
+        toQuiz.setText(" Take to Quiz");
+        toQuiz.addActionListener(this::toQuizActionPerformed);
+
+        infoBtn.setText("Take to info");
+        infoBtn.addActionListener(this::infoBtnActionPerformed);
 
         main.setText("Main");
 
@@ -145,77 +163,144 @@ public class Donations extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jScrollPane1)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 1188, Short.MAX_VALUE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(Name)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                            .addComponent(jTextField3, javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(Amount, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(jLabel2))
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                            .addComponent(jTextField2, javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(DOB, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(0, 0, Short.MAX_VALUE)))
                         .addContainerGap())
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addGroup(layout.createSequentialGroup()
-                                    .addComponent(DOB)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 77, Short.MAX_VALUE)
-                                    .addComponent(jLabel1))
-                                .addComponent(jTextField1, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(Name, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jTextField2, javax.swing.GroupLayout.Alignment.LEADING))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(jTextField3, javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(Amount, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jLabel2))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(Submit)
-                                .addGap(52, 52, 52)
-                                .addComponent(message, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(HomeBtn)))
-                        .addGap(0, 9, Short.MAX_VALUE))))
+                        .addComponent(Submit)
+                        .addGap(52, 52, 52)
+                        .addComponent(message, javax.swing.GroupLayout.PREFERRED_SIZE, 255, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(toQuiz)
+                        .addGap(18, 18, 18)
+                        .addComponent(infoBtn)
+                        .addGap(18, 18, 18)
+                        .addComponent(HomeBtn)
+                        .addGap(14, 14, 14))))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(34, 34, 34)
+                .addComponent(jLabel1)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 13, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 158, Short.MAX_VALUE)
                 .addComponent(Name)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(14, 14, 14)
                 .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(24, 24, 24)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(DOB))
+                .addGap(51, 51, 51)
+                .addComponent(DOB)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(50, 50, 50)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel1)
+                .addGap(28, 28, 28)
+                .addComponent(Amount)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel2))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(Amount)
+                        .addGap(35, 35, 35)
+                        .addComponent(message, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(32, 32, 32))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel2))
-                        .addGap(35, 35, 35)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(message, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(Submit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                    .addComponent(HomeBtn))
-                .addGap(32, 32, 32))
+                            .addComponent(HomeBtn)
+                            .addComponent(toQuiz)
+                            .addComponent(Submit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(infoBtn))
+                        .addGap(15, 15, 15))))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void SubmitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SubmitActionPerformed
-        if (jTextField1.getText().trim().isEmpty() || 
-        jTextField2.getText().trim().isEmpty() || 
-        jTextField3.getText().trim().isEmpty()) {
-        
-        message.setText("Please fill in all fields!");
+    
+    String name = jTextField1.getText().trim();
+    String dob = jTextField2.getText().trim();
+    String amount = jTextField3.getText().trim();
+
+    if (name.isEmpty()) {
+        message.setText("Full name cannot be empty!");
         message.setForeground(java.awt.Color.RED);
-    } else {
-        message.setText("Thank you for your donation!");
-        message.setForeground(new java.awt.Color(0, 128, 0)); // Green
+        return;
     }
+
+    if (dob.isEmpty()) {
+        message.setText("Date of birth cannot be empty!");
+        message.setForeground(java.awt.Color.RED);
+        return;
+    }
+
+    if (amount.isEmpty()) {
+        message.setText("Donation amount cannot be empty!");
+        message.setForeground(java.awt.Color.RED);
+        return;
+    }
+
+    try {
+        if (dob.length() != 8) {
+            throw new Exception();
+        }
+
+        int day = Integer.parseInt(dob.substring(0, 2));
+        int month = Integer.parseInt(dob.substring(2, 4));
+        int year = Integer.parseInt(dob.substring(4, 8));
+
+        java.time.LocalDate.of(year, month, day);
+
+        if (year > 2008) {
+            message.setText("You must be at least 18 years old!");
+            message.setForeground(java.awt.Color.RED);
+            return;
+        }
+
+    } catch (Exception e) {
+        message.setText("Enter DOB as DDMMYYYY!");
+        message.setForeground(java.awt.Color.RED);
+        return;
+    }
+
+    try {
+        int donation = Integer.parseInt(amount);
+
+        if (donation < 10) {
+            message.setText("Minimum donation is $10!");
+            message.setForeground(java.awt.Color.RED);
+            return;
+        }
+
+    } catch (NumberFormatException e) {
+        message.setText("Donation must be a whole number!");
+        message.setForeground(java.awt.Color.RED);
+        return;
+    }
+
+    message.setText("Thank you for your donation!");
+    message.setForeground(new java.awt.Color(0, 128, 0));
+
     }//GEN-LAST:event_SubmitActionPerformed
 
     private void HomeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HomeBtnActionPerformed
@@ -273,6 +358,17 @@ public class Donations extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_infastructurePolicyActionPerformed
 
+    private void toQuizActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_toQuizActionPerformed
+       QuizFrame Quiz = new QuizFrame();
+       Quiz.setVisible(true);
+       this.dispose();
+    }//GEN-LAST:event_toQuizActionPerformed
+
+    private void infoBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_infoBtnActionPerformed
+    new PeaceBuilderInfoFrame().setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_infoBtnActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -311,6 +407,7 @@ public class Donations extends javax.swing.JFrame {
     private javax.swing.JMenu globalPeace;
     private javax.swing.JMenuItem infastructurePolicy;
     private javax.swing.JMenuItem info;
+    private javax.swing.JButton infoBtn;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JMenuItem jMenuItem2;
@@ -325,5 +422,6 @@ public class Donations extends javax.swing.JFrame {
     private javax.swing.JLabel message;
     private javax.swing.JMenuItem metricViewer;
     private javax.swing.JMenu strongInstitutions;
+    private javax.swing.JButton toQuiz;
     // End of variables declaration//GEN-END:variables
 }

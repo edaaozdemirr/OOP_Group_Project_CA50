@@ -3,6 +3,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package globalPeace;
+import java.awt.Color;
+import main.MainDashboard;
+import java.awt.Image;
+import javax.swing.ImageIcon;
+import stronginstitutions.InstitutionViewerFrame;
+import stronginstitutions.AuditFeedbackForm;
+import stronginstitutions.InfrastructurePolicyHub;
+import justice.ActionGUI;
+import justice.CasesGUI;
 
 /**
  *
@@ -16,18 +25,19 @@ public class QuizFrame extends javax.swing.JFrame {
      * Creates new form QuizFrame
      */
     public QuizFrame() {
-        initComponents();
-       try {
-        java.net.URL imgURL = getClass().getResource("/globalPeace/HD.png");
-        if (imgURL != null) {
-            jLabel4.setText(""); 
-            jLabel4.setIcon(new javax.swing.ImageIcon(imgURL));
-        } else {
-            System.out.println("Could not find image file.");
-        }
-    } catch (Exception e) {
-        System.out.println("Error loading image: " + e.getMessage());
-    }
+       initComponents();
+       getContentPane().setBackground(new java.awt.Color(201, 210, 255));
+       ImageIcon picture1 = new ImageIcon(getClass().getResource("/globalPeace/person1.jpg"));
+       ImageIcon picture2 = new ImageIcon(getClass().getResource("/globalPeace/person2.jpg"));
+        ImageIcon picture3 = new ImageIcon(getClass().getResource("/globalPeace/person3.jpg"));
+
+        Image img1 = picture1.getImage().getScaledInstance(250, 250, Image.SCALE_SMOOTH);
+        Image img2 = picture2.getImage().getScaledInstance(250, 250, Image.SCALE_SMOOTH);
+        Image img3 = picture3.getImage().getScaledInstance(250, 250, Image.SCALE_SMOOTH);
+
+        image1.setIcon(new ImageIcon(img1));
+        image2.setIcon(new ImageIcon(img2));
+        image3.setIcon(new ImageIcon(img3));
     }
 
     /**
@@ -42,134 +52,375 @@ public class QuizFrame extends javax.swing.JFrame {
         buttonGroup1 = new javax.swing.ButtonGroup();
         buttonGroup2 = new javax.swing.ButtonGroup();
         buttonGroup3 = new javax.swing.ButtonGroup();
-        buttonGroup4 = new javax.swing.ButtonGroup();
-        jLabel1 = new javax.swing.JLabel();
-        jRadioButton1 = new javax.swing.JRadioButton();
-        jRadioButton2 = new javax.swing.JRadioButton();
-        jRadioButton3 = new javax.swing.JRadioButton();
-        jRadioButton4 = new javax.swing.JRadioButton();
-        jButton1 = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
+        toInfo = new javax.swing.JButton();
+        home = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        Q3 = new javax.swing.JTextArea();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        Q2 = new javax.swing.JTextArea();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        Q1 = new javax.swing.JTextArea();
+        answer1 = new javax.swing.JRadioButton();
+        answer2 = new javax.swing.JRadioButton();
+        answer3 = new javax.swing.JRadioButton();
+        answer4 = new javax.swing.JRadioButton();
+        answer5 = new javax.swing.JRadioButton();
+        answer6 = new javax.swing.JRadioButton();
+        submit1 = new javax.swing.JButton();
+        submit2 = new javax.swing.JButton();
+        submit3 = new javax.swing.JButton();
+        result1 = new javax.swing.JLabel();
+        result2 = new javax.swing.JLabel();
+        result3 = new javax.swing.JLabel();
+        donationBtn = new javax.swing.JButton();
+        image2 = new javax.swing.JLabel();
+        image3 = new javax.swing.JLabel();
+        image1 = new javax.swing.JLabel();
+        MenuBar = new javax.swing.JMenuBar();
+        main = new javax.swing.JMenu();
+        dashboard = new javax.swing.JMenuItem();
+        globalPeace = new javax.swing.JMenu();
+        donations = new javax.swing.JMenuItem();
+        info = new javax.swing.JMenuItem();
+        justice = new javax.swing.JMenu();
+        jMenuItem4 = new javax.swing.JMenuItem();
+        jMenuItem2 = new javax.swing.JMenuItem();
+        strongInstitutions = new javax.swing.JMenu();
+        metricViewer = new javax.swing.JMenuItem();
+        auditFeedback = new javax.swing.JMenuItem();
+        infastructurePolicy = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(204, 204, 255));
+        setPreferredSize(new java.awt.Dimension(1200, 800));
 
-        jLabel1.setText("Who was the Founder of the International Committee of the Red Cross (ICRC)?");
+        toInfo.setText("Back to info");
+        toInfo.addActionListener(this::toInfoActionPerformed);
 
-        buttonGroup1.add(jRadioButton1);
-        jRadioButton1.setText("Henry Dunant");
+        home.setText("Home");
+        home.addActionListener(this::homeActionPerformed);
 
-        buttonGroup1.add(jRadioButton2);
-        jRadioButton2.setText("Theodore Roosevelt");
+        Q3.setEditable(false);
+        Q3.setColumns(20);
+        Q3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        Q3.setLineWrap(true);
+        Q3.setRows(5);
+        Q3.setText("Who was the Founder of the International Committee of the Red Cross (ICRC)?");
+        Q3.setWrapStyleWord(true);
+        jScrollPane1.setViewportView(Q3);
 
-        buttonGroup1.add(jRadioButton3);
-        jRadioButton3.setText("Fredrik Bajer");
-        jRadioButton3.addActionListener(this::jRadioButton3ActionPerformed);
+        Q2.setEditable(false);
+        Q2.setColumns(20);
+        Q2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        Q2.setLineWrap(true);
+        Q2.setRows(5);
+        Q2.setText("Who won the 2025 Nobel Peace Prize for leading pro-democracy resistance against Venezuelan authoritarian rule?");
+        Q2.setWrapStyleWord(true);
+        jScrollPane2.setViewportView(Q2);
 
-        buttonGroup1.add(jRadioButton4);
-        jRadioButton4.setText("Gustav Stresemann");
+        Q1.setEditable(false);
+        Q1.setColumns(20);
+        Q1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        Q1.setLineWrap(true);
+        Q1.setRows(5);
+        Q1.setText("Who served as UN High Commissioner for Human Rights and ruled sexual violence as an act of genocide?");
+        Q1.setWrapStyleWord(true);
+        jScrollPane3.setViewportView(Q1);
 
-        jButton1.setText("submit");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        buttonGroup1.add(answer1);
+        answer1.setText("Navi Pillay");
+        answer1.addActionListener(this::answer1ActionPerformed);
 
-        jButton2.setText("Back to info");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        buttonGroup1.add(answer2);
+        answer2.setText("Navie Piller");
+
+        buttonGroup2.add(answer3);
+        answer3.setText("Maria Cornie Muchacho");
+
+        buttonGroup2.add(answer4);
+        answer4.setText("Maria Corina Machado");
+        answer4.addActionListener(this::answer4ActionPerformed);
+
+        buttonGroup3.add(answer5);
+        answer5.setText("Henry Dunant");
+
+        buttonGroup3.add(answer6);
+        answer6.setText("Kevan Durant");
+
+        submit1.setText("submit");
+        submit1.addActionListener(this::submit1ActionPerformed);
+
+        submit2.setText("submit");
+        submit2.addActionListener(this::submit2ActionPerformed);
+
+        submit3.setText("submit");
+        submit3.addActionListener(this::submit3ActionPerformed);
+
+        donationBtn.setText("Take to donation");
+        donationBtn.addActionListener(this::donationBtnActionPerformed);
+
+        main.setText("Main");
+
+        dashboard.setText("Main dashboard");
+        dashboard.addActionListener(this::dashboardActionPerformed);
+        main.add(dashboard);
+
+        MenuBar.add(main);
+
+        globalPeace.setText("Global Peace");
+
+        donations.setText("Donations");
+        donations.addActionListener(this::donationsActionPerformed);
+        globalPeace.add(donations);
+
+        info.setText("Info");
+        info.addActionListener(this::infoActionPerformed);
+        globalPeace.add(info);
+
+        MenuBar.add(globalPeace);
+
+        justice.setText("Justice");
+
+        jMenuItem4.setText("Take Action Form");
+        jMenuItem4.addActionListener(this::jMenuItem4ActionPerformed);
+        justice.add(jMenuItem4);
+
+        jMenuItem2.setText("Explore Cases");
+        jMenuItem2.addActionListener(this::jMenuItem2ActionPerformed);
+        justice.add(jMenuItem2);
+
+        MenuBar.add(justice);
+
+        strongInstitutions.setText("Strong Institutions");
+
+        metricViewer.setText("Institution Performance & Metric Viewer");
+        metricViewer.addActionListener(this::metricViewerActionPerformed);
+        strongInstitutions.add(metricViewer);
+
+        auditFeedback.setText("Audit Feedback Form");
+        auditFeedback.addActionListener(this::auditFeedbackActionPerformed);
+        strongInstitutions.add(auditFeedback);
+
+        infastructurePolicy.setText("Infastructure Policy Hub");
+        infastructurePolicy.addActionListener(this::infastructurePolicyActionPerformed);
+        strongInstitutions.add(infastructurePolicy);
+
+        MenuBar.add(strongInstitutions);
+
+        setJMenuBar(MenuBar);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(55, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(50, 50, 50)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(donationBtn)
+                        .addGap(18, 18, 18)
+                        .addComponent(toInfo)
+                        .addGap(18, 18, 18)
+                        .addComponent(home))
+                    .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 363, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 0, Short.MAX_VALUE))
+                                .addGap(72, 72, 72)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(result1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(answer1)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(answer2))))
                             .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jButton2)
-                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(jRadioButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(jRadioButton3)))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGap(16, 16, 16)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 307, Short.MAX_VALUE)
+                                    .addComponent(image1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 135, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(answer3)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(answer4)
+                                        .addGap(153, 153, 153))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(result2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addGap(157, 157, 157)))
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jRadioButton2)
-                                            .addComponent(jRadioButton4))
-                                        .addGap(22, 22, 22))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                        .addComponent(jButton1)
-                                        .addGap(50, 50, 50))))))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 247, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(81, 81, 81)))
-                .addGap(53, 53, 53))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(answer5, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(answer6, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(result3, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 307, Short.MAX_VALUE)
+                                    .addComponent(image2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGap(116, 116, 116)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 307, Short.MAX_VALUE)
+                                    .addComponent(image3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addGap(0, 6, Short.MAX_VALUE)))
+                .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addGap(130, 130, 130)
+                .addComponent(submit1)
+                .addGap(374, 374, 374)
+                .addComponent(submit2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(submit3)
+                .addGap(128, 128, 128))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
-                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 258, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(41, 41, 41)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(image2, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(image1, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(image3, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 118, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(result1)
+                    .addComponent(result2)
+                    .addComponent(result3))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jRadioButton1)
-                    .addComponent(jRadioButton2))
-                .addGap(52, 52, 52)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jRadioButton3)
-                    .addComponent(jRadioButton4))
+                    .addComponent(answer1)
+                    .addComponent(answer2)
+                    .addComponent(answer3)
+                    .addComponent(answer4)
+                    .addComponent(answer5)
+                    .addComponent(answer6))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
-                .addContainerGap())
+                    .addComponent(submit1)
+                    .addComponent(submit2)
+                    .addComponent(submit3))
+                .addGap(68, 68, 68)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(toInfo)
+                    .addComponent(home)
+                    .addComponent(donationBtn))
+                .addGap(16, 16, 16))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jRadioButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jRadioButton3ActionPerformed
-
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-      // 1. Check if nothing is selected
-    if (!jRadioButton1.isSelected() && !jRadioButton2.isSelected() && 
-        !jRadioButton3.isSelected() && !jRadioButton4.isSelected()) {
-        jLabel2.setText("Please select an answer first!");
-        jLabel2.setForeground(java.awt.Color.RED);
-        return;
-    }
-
-    // 2. Check if the correct button is chosen (jRadioButton1 = Henry Dunant)
-    if (jRadioButton1.isSelected()) {
-        jLabel2.setText("Correct! Henry Dunant founded the Red Cross.");
-        jLabel2.setForeground(new java.awt.Color(0, 150, 0)); // Green
-    } else {
-        jLabel2.setText("Incorrect. Review the info page and try again!");
-        jLabel2.setForeground(java.awt.Color.RED); // Red
-    }
-
-    }//GEN-LAST:event_jButton1ActionPerformed
-
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-       // Open the info page
+    private void toInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_toInfoActionPerformed
     new PeaceBuilderInfoFrame().setVisible(true);
-    
-    // Close the quiz frame
     this.dispose();
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_toInfoActionPerformed
+
+    private void homeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeActionPerformed
+        MainDashboard main = new MainDashboard();
+        main.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_homeActionPerformed
+
+    private void answer1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_answer1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_answer1ActionPerformed
+
+    private void answer4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_answer4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_answer4ActionPerformed
+
+    private void submit1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submit1ActionPerformed
+        if (answer1.isSelected()) {
+    result1.setText("Correct!");
+    result1.setForeground(new Color(0, 128, 0));
+}
+else {
+    result1.setText("Wrong, try again");
+    result1.setForeground(Color.RED);
+}
+    }//GEN-LAST:event_submit1ActionPerformed
+
+    private void submit2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submit2ActionPerformed
+        if (answer4.isSelected()) {
+    result2.setText("Correct!");
+    result2.setForeground(new Color(0, 128, 0));
+}
+else {
+    result2.setText("Wrong, try again");
+    result2.setForeground(Color.RED);
+}
+    }//GEN-LAST:event_submit2ActionPerformed
+
+    private void submit3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submit3ActionPerformed
+        if (answer5.isSelected()) {
+    result3.setText("Correct!");
+    result3.setForeground(new Color(0, 128, 0));
+}
+else {
+    result3.setText("Wrong, try again");
+    result3.setForeground(Color.RED);
+}
+    }//GEN-LAST:event_submit3ActionPerformed
+
+    private void donationBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_donationBtnActionPerformed
+    new Donations().setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_donationBtnActionPerformed
+
+    private void dashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dashboardActionPerformed
+        MainDashboard mainDash = new MainDashboard();
+        mainDash.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_dashboardActionPerformed
+
+    private void donationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_donationsActionPerformed
+        Donations donateForm = new Donations();
+        donateForm.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_donationsActionPerformed
+
+    private void infoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_infoActionPerformed
+        PeaceBuilderInfoFrame PeaceInfoForm = new PeaceBuilderInfoFrame();
+        PeaceInfoForm.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_infoActionPerformed
+
+    private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
+        ActionGUI actionForm = new ActionGUI();
+        actionForm.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItem4ActionPerformed
+
+    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+        CasesGUI casesForm = new CasesGUI();
+        casesForm.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItem2ActionPerformed
+
+    private void metricViewerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_metricViewerActionPerformed
+        //Creating a new instance of the GUI
+        InstitutionViewerFrame viewerFrame = new InstitutionViewerFrame();
+        viewerFrame.setVisible(true); //Make the GUI frame visible on the screen
+        this.dispose();      //closes the main dashboard
+    }//GEN-LAST:event_metricViewerActionPerformed
+
+    private void auditFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_auditFeedbackActionPerformed
+        AuditFeedbackForm feedbackForm = new AuditFeedbackForm();
+        feedbackForm.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_auditFeedbackActionPerformed
+
+    private void infastructurePolicyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_infastructurePolicyActionPerformed
+        InfrastructurePolicyHub policyHub = new InfrastructurePolicyHub();
+        policyHub.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_infastructurePolicyActionPerformed
 
     
     /**
@@ -198,18 +449,45 @@ public class QuizFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuBar MenuBar;
+    private javax.swing.JTextArea Q1;
+    private javax.swing.JTextArea Q2;
+    private javax.swing.JTextArea Q3;
+    private javax.swing.JRadioButton answer1;
+    private javax.swing.JRadioButton answer2;
+    private javax.swing.JRadioButton answer3;
+    private javax.swing.JRadioButton answer4;
+    private javax.swing.JRadioButton answer5;
+    private javax.swing.JRadioButton answer6;
+    private javax.swing.JMenuItem auditFeedback;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.ButtonGroup buttonGroup2;
     private javax.swing.ButtonGroup buttonGroup3;
-    private javax.swing.ButtonGroup buttonGroup4;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JRadioButton jRadioButton1;
-    private javax.swing.JRadioButton jRadioButton2;
-    private javax.swing.JRadioButton jRadioButton3;
-    private javax.swing.JRadioButton jRadioButton4;
+    private javax.swing.JMenuItem dashboard;
+    private javax.swing.JButton donationBtn;
+    private javax.swing.JMenuItem donations;
+    private javax.swing.JMenu globalPeace;
+    private javax.swing.JButton home;
+    private javax.swing.JLabel image1;
+    private javax.swing.JLabel image2;
+    private javax.swing.JLabel image3;
+    private javax.swing.JMenuItem infastructurePolicy;
+    private javax.swing.JMenuItem info;
+    private javax.swing.JMenuItem jMenuItem2;
+    private javax.swing.JMenuItem jMenuItem4;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JMenu justice;
+    private javax.swing.JMenu main;
+    private javax.swing.JMenuItem metricViewer;
+    private javax.swing.JLabel result1;
+    private javax.swing.JLabel result2;
+    private javax.swing.JLabel result3;
+    private javax.swing.JMenu strongInstitutions;
+    private javax.swing.JButton submit1;
+    private javax.swing.JButton submit2;
+    private javax.swing.JButton submit3;
+    private javax.swing.JButton toInfo;
     // End of variables declaration//GEN-END:variables
 }
