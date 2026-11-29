@@ -3,12 +3,10 @@ package justice;
 
 public class CasesNotes {
 
-    // Private attributes
     private int noteId;
     private String noteText;
     private int caseId;
 
-    // Constructor
     public CasesNotes(int noteId, String noteText, int caseId) {
 
         this.noteId = noteId;

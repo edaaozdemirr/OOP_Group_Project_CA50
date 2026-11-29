@@ -39,7 +39,7 @@ public class CasesGUI extends javax.swing.JFrame {
 
         if (!editingNotes[index]) {
 
-            // Allow the user to type
+            // Allowing the user to type
             textArea.setEditable(true);
             textArea.requestFocus();
 
@@ -57,7 +57,7 @@ public class CasesGUI extends javax.swing.JFrame {
                 return;
             }
 
-        // Find an existing note
+        // Findimg an existing note
         CasesNotes existingNote = null;
 
         for (CasesNotes note : notesList) {
@@ -67,7 +67,7 @@ public class CasesGUI extends javax.swing.JFrame {
             }
         }
 
-        // Update existing note or create a new one
+        // Updating existing note or create a new one
         if (existingNote != null) {
             existingNote.editNote(noteText);
         } else {
@@ -80,7 +80,7 @@ public class CasesGUI extends javax.swing.JFrame {
             notesList.add(newNote);
         }
 
-        // Make the text area read-only again
+        // Making the text area read-only again
         textArea.setEditable(false);
 
         editingNotes[index] = false;
@@ -113,7 +113,7 @@ public class CasesGUI extends javax.swing.JFrame {
                 }
             }
 
-            // Clear the text area
+            // Clearing the text area
             textArea.setText("");
             textArea.setEditable(false);
 

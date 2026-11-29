@@ -3,10 +3,8 @@ package justice;
 
 public class HumanRightsCase extends Cases {
 
-    // Additional attribute for human rights cases
     private String rightsInvolved;
 
-    // Constructor
     public HumanRightsCase(String rightsInvolved, int caseId,
             String title, String category, String description,
             String caseLink) {

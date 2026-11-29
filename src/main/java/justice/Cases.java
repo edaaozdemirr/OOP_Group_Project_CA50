@@ -3,14 +3,12 @@ package justice;
 
 public class Cases implements Summarizable {
 
-    // Private attributes
     private int caseId;
     private String title;
     private String category;
     private String description;
     private String caseLink;
 
-    // Constructor
     public Cases(int caseId, String title, String category,
                  String description, String caseLink) {
 
@@ -63,7 +61,7 @@ public class Cases implements Summarizable {
         this.caseLink = caseLink;
     }
 
-    // Display case information
+    // Displaying case information
     public String displayCase() {
 
         return "Case ID: " + caseId
@@ -73,7 +71,7 @@ public class Cases implements Summarizable {
                 + "\nCase Link: " + caseLink;
     }
 
-    // Return a summary using the Summarizable interface
+    // Returning a summary using the Summarizable interface
     @Override
     public String getSummary() {
 

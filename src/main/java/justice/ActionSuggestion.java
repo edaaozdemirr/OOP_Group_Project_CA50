@@ -29,7 +29,7 @@ public class ActionSuggestion implements Summarizable {
         decisionResult = "";
     }
 
-    // Store the answers received from ActionGUI
+    // Storing the answers received from ActionGUI
     public void setValues(
             String problem,
             String personAction,
@@ -48,13 +48,13 @@ public class ActionSuggestion implements Summarizable {
         this.personWillingToCommunicate = personWillingToCommunicate;
         this.urgencyLevel = urgencyLevel.toLowerCase();
 
-        // Correct spelling variation
+        // Correct spelling
         if (this.problem.equals("harrasment")) {
             this.problem = "harassment";
         }
     }
 
-    // Calculate the assessment score
+    // Calculating the assessment score
     public void calculateAssessment() {
 
         totalScore = 0;
@@ -75,7 +75,6 @@ public class ActionSuggestion implements Summarizable {
             totalScore += 1;
         }
 
-        // 2. Check the person's action
         if (personAction.equals("physical")) {
 
             totalScore -= 1;
@@ -85,7 +84,6 @@ public class ActionSuggestion implements Summarizable {
             totalScore += 1;
         }
 
-        // 3. Check how frequently the problem happens
         if (problemFrequency.equals("one_time")) {
 
             totalScore += 1;
@@ -96,7 +94,6 @@ public class ActionSuggestion implements Summarizable {
             totalScore -= 1;
         }
 
-        // 4. Check willingness to communicate
         if (personWillingToCommunicate) {
 
             totalScore += 1;
@@ -106,7 +103,6 @@ public class ActionSuggestion implements Summarizable {
             totalScore -= 1;
         }
 
-        // 5. Check urgency
         if (urgencyLevel.equals("low")) {
 
             totalScore += 1;
@@ -116,7 +112,6 @@ public class ActionSuggestion implements Summarizable {
             totalScore -= 1;
         }
 
-        // 6. Determine the final decision
         if (immediateDanger) {
 
             decisionResult = "Support Organisation Needed";
@@ -135,7 +130,7 @@ public class ActionSuggestion implements Summarizable {
         }
     }
 
-    // Return the assessment summary
+    // Returning the assessment summary
     @Override
     public String getSummary() {
 
