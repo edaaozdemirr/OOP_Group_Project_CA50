@@ -19,6 +19,8 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import javax.swing.JComboBox;
+import javax.swing.JTextField;
 
 
 /**
@@ -43,6 +45,16 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         initComponents();
         loadInitialPolicies();
         syncPolicies();
+        
+        //projects section methods 
+        loadInitialProjects();
+        //a button group so only radio button can be selected
+        policyRadionBtn.add(allStatus);
+        policyRadionBtn.add(completed);
+        policyRadionBtn.add(onGoing);
+        policyRadionBtn.add(planning);
+        policyRadionBtn.add(onHold);
+        allStatus.setSelected(true);
         
     }
     // --- POLICY CONSULTATION SECTION -- //
@@ -75,7 +87,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     //adds the policy data into the GUI cards
     private void syncPolicies(){
         if (masterPolicies.size() > 0){
-            policyTitle2.setText(masterPolicies.get(0).getTitle());
+            policyTitle1.setText(masterPolicies.get(0).getTitle());
             policyCard1.setVisible(true);
         }else{
             policyCard1.setVisible(false);
@@ -83,7 +95,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         
         //card 2
         if (masterPolicies.size() > 1){
-            policyTitle3.setText(masterPolicies.get(1).getTitle());
+            policyTitle2.setText(masterPolicies.get(1).getTitle());
             policyCard2.setVisible(true);
         }else{
             policyCard2.setVisible(false);
@@ -221,8 +233,45 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
             InfaProject p = searchedProjects.get(0);
             progressLbl.setText(p.getStatus());
             TitleLbl.setText(p.getTitle());
-            
+            locationLbl.setText(p.getLocation());
+            descriptionArea.setText(p.getDescription());
+            project1.setVisible(true);
+        }else{
+            project1.setVisible(false);
         }
+        if(searchedProjects.size() > 1){
+            InfaProject p = searchedProjects.get(1);
+            progressLbl1.setText(p.getStatus());
+            TitleLbl1.setText(p.getTitle());
+            locationLbl1.setText(p.getLocation());
+            descriptionArea1.setText(p.getDescription());
+            project2.setVisible(true);
+        }else{
+            project2.setVisible(false);
+        }
+        if(searchedProjects.size() > 2){
+            InfaProject p = searchedProjects.get(2);
+            progressLbl2.setText(p.getStatus());
+            TitleLbl2.setText(p.getTitle());
+            locationLbl2.setText(p.getLocation());
+            descriptionArea2.setText(p.getDescription());
+            project3.setVisible(true);
+        }else{
+            project3.setVisible(false);
+        }
+        if(searchedProjects.size() > 3){
+            InfaProject p = searchedProjects.get(3);
+            progressLbl3.setText(p.getStatus());
+            TitleLbl3.setText(p.getTitle());
+            locationLbl3.setText(p.getLocation());
+            descriptionArea3.setText(p.getDescription());
+            project4.setVisible(true);
+        }else{
+            project4.setVisible(false);
+        }
+        
+        panelProjectList.revalidate();
+        panelProjectList.repaint();
         
     }
     
@@ -271,15 +320,20 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
             
             boolean matchesLocation = selectedLocation.isEmpty() || selectedLocation.equals("All Locations") || project.getLocation().equalsIgnoreCase(selectedLocation);
             
-            //boolean matchesBudget = selectedBudget.isEmpty() || selectedBudget.equals("All Budgets") || project.getBudget().equalsIgnoreCase(selectedBudget);
-            
+            double budget = project.getBudget();
+            boolean matchesBudget = selectedBudget.isEmpty()
+            || selectedBudget.equals("All Budgets")
+            || (selectedBudget.equals("Under €20M") && budget < 20000000.0)
+            || (selectedBudget.equals("€20M - €50M") && budget >= 20000000.0 && budget <= 50000000.0)
+            || (selectedBudget.equals("Over €50M") && budget > 50000000.0);
             boolean matchesStatus = selectedStatus.isEmpty() || selectedStatus.equals("All Status") || project.getStatus().equalsIgnoreCase(selectedStatus);
             
             
-            if(matchesType && matchesSector && matchesLocation &&  matchesStatus){
+            if(matchesType && matchesSector && matchesLocation && matchesBudget &&  matchesStatus){
                 searchedProjects.add(project);
             }
         }
+        syncProjectCards();
     }
     
     // -- END OF PROJECT TRACKER SECTION  -- //
@@ -414,7 +468,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         sectorsLbl.setText("Sectors");
 
-        sectorsDropdown.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        sectorsDropdown.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Sectors", "Transport", "Utilities", " " }));
 
         statusLbl.setText("Status");
 
@@ -430,11 +484,11 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         filterLocationLbl.setText("Location");
 
-        locationBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        locationBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Locations", "Kildare", "Dublin", "Galway", "Cork" }));
 
         filterBudgetLbl.setText("Budget");
 
-        budgetBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        budgetBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Budgets", "Under £20M", "£20M - £50M", "Over £50M" }));
         budgetBox.addActionListener(this::budgetBoxActionPerformed);
 
         addBtn.setText("Add Project");
@@ -787,7 +841,9 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         dateLbl.setText("Date");
 
+        descriptionArea.setEditable(false);
         descriptionArea.setColumns(20);
+        descriptionArea.setLineWrap(true);
         descriptionArea.setRows(5);
         jScrollPane3.setViewportView(descriptionArea);
 
@@ -861,7 +917,9 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         dateLbl1.setText("Date");
 
+        descriptionArea1.setEditable(false);
         descriptionArea1.setColumns(20);
+        descriptionArea1.setLineWrap(true);
         descriptionArea1.setRows(5);
         jScrollPane4.setViewportView(descriptionArea1);
 
@@ -935,7 +993,9 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         dateLbl2.setText("Date");
 
+        descriptionArea2.setEditable(false);
         descriptionArea2.setColumns(20);
+        descriptionArea2.setLineWrap(true);
         descriptionArea2.setRows(5);
         jScrollPane5.setViewportView(descriptionArea2);
 
@@ -1009,7 +1069,9 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         dateLbl3.setText("Date");
 
+        descriptionArea3.setEditable(false);
         descriptionArea3.setColumns(20);
+        descriptionArea3.setLineWrap(true);
         descriptionArea3.setRows(5);
         jScrollPane6.setViewportView(descriptionArea3);
 

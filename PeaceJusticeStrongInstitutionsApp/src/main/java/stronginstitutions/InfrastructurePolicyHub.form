@@ -274,10 +274,10 @@
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
               <StringArray count="4">
-                <StringItem index="0" value="Item 1"/>
-                <StringItem index="1" value="Item 2"/>
-                <StringItem index="2" value="Item 3"/>
-                <StringItem index="3" value="Item 4"/>
+                <StringItem index="0" value="All Sectors"/>
+                <StringItem index="1" value="Transport"/>
+                <StringItem index="2" value="Utilities"/>
+                <StringItem index="3" value=" "/>
               </StringArray>
             </Property>
           </Properties>
@@ -323,11 +323,12 @@
         <Component class="javax.swing.JComboBox" name="locationBox">
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="4">
-                <StringItem index="0" value="Item 1"/>
-                <StringItem index="1" value="Item 2"/>
-                <StringItem index="2" value="Item 3"/>
-                <StringItem index="3" value="Item 4"/>
+              <StringArray count="5">
+                <StringItem index="0" value="All Locations"/>
+                <StringItem index="1" value="Kildare"/>
+                <StringItem index="2" value="Dublin"/>
+                <StringItem index="3" value="Galway"/>
+                <StringItem index="4" value="Cork"/>
               </StringArray>
             </Property>
           </Properties>
@@ -344,10 +345,10 @@
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
               <StringArray count="4">
-                <StringItem index="0" value="Item 1"/>
-                <StringItem index="1" value="Item 2"/>
-                <StringItem index="2" value="Item 3"/>
-                <StringItem index="3" value="Item 4"/>
+                <StringItem index="0" value="All Budgets"/>
+                <StringItem index="1" value="Under &#xa3;20M"/>
+                <StringItem index="2" value="&#xa3;20M - &#xa3;50M"/>
+                <StringItem index="3" value="Over &#xa3;50M"/>
               </StringArray>
             </Property>
           </Properties>
@@ -910,7 +911,9 @@
                       <SubComponents>
                         <Component class="javax.swing.JTextArea" name="descriptionArea">
                           <Properties>
+                            <Property name="editable" type="boolean" value="false"/>
                             <Property name="columns" type="int" value="20"/>
+                            <Property name="lineWrap" type="boolean" value="true"/>
                             <Property name="rows" type="int" value="5"/>
                           </Properties>
                         </Component>
@@ -1039,7 +1042,9 @@
                       <SubComponents>
                         <Component class="javax.swing.JTextArea" name="descriptionArea1">
                           <Properties>
+                            <Property name="editable" type="boolean" value="false"/>
                             <Property name="columns" type="int" value="20"/>
+                            <Property name="lineWrap" type="boolean" value="true"/>
                             <Property name="rows" type="int" value="5"/>
                           </Properties>
                         </Component>
@@ -1168,7 +1173,9 @@
                       <SubComponents>
                         <Component class="javax.swing.JTextArea" name="descriptionArea2">
                           <Properties>
+                            <Property name="editable" type="boolean" value="false"/>
                             <Property name="columns" type="int" value="20"/>
+                            <Property name="lineWrap" type="boolean" value="true"/>
                             <Property name="rows" type="int" value="5"/>
                           </Properties>
                         </Component>
@@ -1297,7 +1304,9 @@
                       <SubComponents>
                         <Component class="javax.swing.JTextArea" name="descriptionArea3">
                           <Properties>
+                            <Property name="editable" type="boolean" value="false"/>
                             <Property name="columns" type="int" value="20"/>
+                            <Property name="lineWrap" type="boolean" value="true"/>
                             <Property name="rows" type="int" value="5"/>
                           </Properties>
                         </Component>

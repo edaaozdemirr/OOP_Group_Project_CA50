@@ -309,11 +309,11 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(64, 64, 64)
+                .addGap(60, 60, 60)
                 .addComponent(saveBtn)
-                .addGap(88, 88, 88)
+                .addGap(89, 89, 89)
                 .addComponent(viewBtn)
-                .addGap(103, 103, 103)
+                .addGap(94, 94, 94)
                 .addComponent(clearBtn)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
@@ -364,12 +364,12 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(dateTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(dateLbl))
-                .addGap(33, 33, 33)
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(saveBtn)
                     .addComponent(viewBtn)
                     .addComponent(clearBtn))
-                .addGap(10, 10, 10))
+                .addGap(25, 25, 25))
         );
 
         pack();
