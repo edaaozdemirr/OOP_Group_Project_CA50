@@ -19,7 +19,7 @@ import stronginstitutions.InstitutionViewerFrame;
 
 /**
  *
- * @author Nilantha
+ * @author Menomi
  */
 public class MainDashboard extends javax.swing.JFrame {
 

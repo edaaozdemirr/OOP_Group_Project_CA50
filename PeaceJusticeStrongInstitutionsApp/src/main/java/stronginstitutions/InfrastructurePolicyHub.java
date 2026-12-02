@@ -7,6 +7,12 @@
 package stronginstitutions;
 import globalPeace.Donations;
 import globalPeace.PeaceBuilderInfoFrame;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import justice.ActionGUI;
 import justice.CasesGUI;
 import main.MainDashboard;
@@ -39,6 +45,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     
     private final ArrayList<InfaProject> masterProjects = new ArrayList<>();
     private final ArrayList<InfaProject> searchedProjects = new ArrayList<>();
+    private static final String PROJECTS_STORAGE_FILE = "new_projects.txt";
     /**
      * Creates new form InfrastructurePolicyHub
      */
@@ -48,7 +55,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         syncPolicies();
         
         //projects section methods 
-        loadInitialProjects();
+        loadProjectsFromFile();
         //a button group so only radio button can be selected
         policyRadionBtn.add(allStatus);
         policyRadionBtn.add(completed);
@@ -228,12 +235,13 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         searchedProjects.addAll(masterProjects);
         syncProjectCards();
     }
-    
+    //method to sync the data into the GUI cards
     private void syncProjectCards(){
+        //select the inout details
         if (searchedProjects.size() > 0){
             InfaProject p = searchedProjects.get(0);
-            progressLbl.setText(p.getStatus());
-            TitleLbl.setText(p.getTitle());
+            progressLbl.setText(p.getStatus()); //get the marker for the progress bar and set the value entered
+            TitleLbl.setText(p.getTitle()); //same as above does it for all the data about projects that needs to be displayed.  
             locationLbl.setText(p.getLocation());
             descriptionArea.setText(p.getDescription());
             project1.setVisible(true);
@@ -336,6 +344,70 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         }
         syncProjectCards();
     }
+    private String escapePipe(String text){
+        if(text == null) {
+            return "";
+        }
+        return text.replace("\r\n", " ").replace("\n", " ").replace("|", "/");
+    
+    }
+    private void saveProjectToFile(){
+        try(BufferedWriter writer = new BufferedWriter(new FileWriter(PROJECTS_STORAGE_FILE))){
+            for(InfaProject item : masterProjects){
+                writer.write(escapePipe(item.getTitle()) + "|"
+                        + escapePipe(item.getStatus()) + "|"
+                        + escapePipe(item.getLocation()) + "|"
+                        + escapePipe(item.getDescription()) + "|"
+                        + escapePipe(item.getType()) + "|"
+                        + escapePipe(item.getSector()) + "|"
+                        + escapePipe(String.valueOf(item.getBudget())));
+                writer.newLine();
+            }
+        }catch(IOException ex){
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error saving new project to file: " + ex.getMessage(),
+                    "File Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+    private void loadProjectsFromFile(){
+        masterProjects.clear();
+        File file = new File(PROJECTS_STORAGE_FILE);
+        if(!file.exists()){
+            return;
+        }
+
+        try(BufferedReader reader = new BufferedReader(new FileReader(file))){
+            String line;
+            while((line = reader.readLine()) != null){
+                String[] parts = line.split("\\|", 7);
+                if(parts.length == 7){
+                   double budget = 0.0;
+                   try {
+                        budget = Double.parseDouble(parts[6].trim());
+                    } catch (NumberFormatException ignored) {
+                    }
+                    masterProjects.add(new InfaProject(parts[0], parts[1], parts[2], parts[3], parts[4], parts[5], budget));
+                }
+            }
+        }catch(IOException ex){
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error loading Projects file: " + ex.getMessage(),
+                    "File Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+        if (masterProjects.isEmpty()) {
+            loadInitialProjects();
+        } else {
+            searchedProjects.clear();
+            searchedProjects.addAll(masterProjects);
+            syncProjectCards();
+        }
+    }
     
     // -- END OF PROJECT TRACKER SECTION  -- //
     
@@ -437,8 +509,6 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         jScrollPane6 = new javax.swing.JScrollPane();
         descriptionArea3 = new javax.swing.JTextArea();
         projectsPagesBtn = new javax.swing.JPanel();
-        nav1Btn = new javax.swing.JButton();
-        nav2Btn = new javax.swing.JButton();
         MenuBar = new javax.swing.JMenuBar();
         main = new javax.swing.JMenu();
         dashboard = new javax.swing.JMenuItem();
@@ -1129,30 +1199,15 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         projectsPagesBtn.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
-        nav1Btn.setText("1");
-        nav1Btn.addActionListener(this::nav1BtnActionPerformed);
-
-        nav2Btn.setText("2");
-
         javax.swing.GroupLayout projectsPagesBtnLayout = new javax.swing.GroupLayout(projectsPagesBtn);
         projectsPagesBtn.setLayout(projectsPagesBtnLayout);
         projectsPagesBtnLayout.setHorizontalGroup(
             projectsPagesBtnLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(projectsPagesBtnLayout.createSequentialGroup()
-                .addGap(326, 326, 326)
-                .addComponent(nav1Btn)
-                .addGap(27, 27, 27)
-                .addComponent(nav2Btn)
-                .addContainerGap(606, Short.MAX_VALUE))
+            .addGap(0, 1005, Short.MAX_VALUE)
         );
         projectsPagesBtnLayout.setVerticalGroup(
             projectsPagesBtnLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, projectsPagesBtnLayout.createSequentialGroup()
-                .addContainerGap(50, Short.MAX_VALUE)
-                .addGroup(projectsPagesBtnLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(nav1Btn)
-                    .addComponent(nav2Btn))
-                .addGap(27, 27, 27))
+            .addGap(0, 100, Short.MAX_VALUE)
         );
 
         panelProjectList.add(projectsPagesBtn);
@@ -1263,6 +1318,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 //adds the new project to the ArrayList
                 masterProjects.add(new InfaProject(title.trim(), status, location, desc.trim(), type, sector, budget));
                 filtering();
+                saveProjectToFile();
             }catch(NumberFormatException ex) {
                 JOptionPane.showMessageDialog(this, "Invalid budget number.");
             }
@@ -1285,16 +1341,14 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 selected.setStatus(newStatus);
                 selected.setBudget(Double.parseDouble(newBudgetStr.trim()));
                 filtering();
+                saveProjectToFile();
             }catch(NumberFormatException ex) {
                 JOptionPane.showMessageDialog(this, "Invalid budget number.");
             }
         }
+        
     
     }//GEN-LAST:event_addBtnActionPerformed
-
-    private void nav1BtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nav1BtnActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_nav1BtnActionPerformed
 
     // -- NAVIGATION BAR FUNCTIONALITY -- //
     private void dashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dashboardActionPerformed
@@ -1498,8 +1552,6 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     private javax.swing.JLabel locationLbl3;
     private javax.swing.JMenu main;
     private javax.swing.JMenuItem metricViewer;
-    private javax.swing.JButton nav1Btn;
-    private javax.swing.JButton nav2Btn;
     private javax.swing.JCheckBox onGoing;
     private javax.swing.JCheckBox onHold;
     private javax.swing.JLabel openLbl;
