@@ -1,0 +1,5 @@
+M7 Highway Widening|On going|Kildare|Expanding dual carriageway lanes and upgrading commuter interchanges.|Roads|Transport|4.5E7
+Liffey Pedestrian & Cycle Bridge|Planning|Dublin|New low-emission river crossing connecting north and south commuter routes.|Bridges|Transport|1.25E7
+Western Rail Corridor Upgrade|Completed|Galway|Track modernization, signaling automation, and station accessibility upgrades.|Railways|Transport|8.2E7
+Regional Water Treatment Plant|On Hold|Cork|Upgrading filtration capacity to serve 120,000 additional households.|Water|Utilities|2.8E7
+Testing|Planning|Galway|Hopefully this work|Bridges|Transport|1.5E7
