@@ -348,9 +348,10 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         if(text == null) {
             return "";
         }
-        return text.replace("\r\n", " ").replace("\n", " ").replace("|", "/");
+        return text.replace("\r\n", " ").replace("\r", " ").replace("\n", " ").replace("|", "/");
     
     }
+    //saving the projects + the newly added projects to a local file. 
     private void saveProjectToFile(){
         try(BufferedWriter writer = new BufferedWriter(new FileWriter(PROJECTS_STORAGE_FILE))){
             for(InfaProject item : masterProjects){
@@ -372,8 +373,11 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
             );
         }
     }
+    //loading the projects from the file into the display cards
     private void loadProjectsFromFile(){
-        masterProjects.clear();
+        // Always Display the hardcoded projects
+        loadInitialProjects();
+        
         File file = new File(PROJECTS_STORAGE_FILE);
         if(!file.exists()){
             return;
@@ -560,7 +564,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         filterBudgetLbl.setText("Budget");
 
-        budgetBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Budgets", "Under £20M", "£20M - £50M", "Over £50M" }));
+        budgetBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Budgets", "Under €20M", "€20M - €50M", "Over €50M" }));
         budgetBox.addActionListener(this::budgetBoxActionPerformed);
 
         addBtn.setText("Add Project");
@@ -1318,6 +1322,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 //adds the new project to the ArrayList
                 masterProjects.add(new InfaProject(title.trim(), status, location, desc.trim(), type, sector, budget));
                 filtering();
+                //calling method to save into local file after the new project is added.
                 saveProjectToFile();
             }catch(NumberFormatException ex) {
                 JOptionPane.showMessageDialog(this, "Invalid budget number.");
@@ -1341,6 +1346,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 selected.setStatus(newStatus);
                 selected.setBudget(Double.parseDouble(newBudgetStr.trim()));
                 filtering();
+                //calling method to save new project to the local file. 
                 saveProjectToFile();
             }catch(NumberFormatException ex) {
                 JOptionPane.showMessageDialog(this, "Invalid budget number.");
@@ -1432,6 +1438,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         budgetBox.setSelectedIndex(0);
         allStatus.setSelected(true);
         filtering();
+        saveProjectToFile();
     }//GEN-LAST:event_clearBtnActionPerformed
     
     //why are u dissapearing??
