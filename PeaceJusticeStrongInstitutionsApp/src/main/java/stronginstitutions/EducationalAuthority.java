@@ -17,9 +17,9 @@ public class EducationalAuthority extends PublicEntity {
     //constructor, the 6 from the super class and then the seventh parameter 
     public EducationalAuthority(String entityName, String entityType, String region, 
                                 double transparencyRating, double resourceEfficiency, 
-                                String auditCompliance, int fundedInstitutionsCount){
+                                String auditCompliance, String summary, String reportLink, int fundedInstitutionsCount){
         //call the parent class constructor
-        super(entityName, entityType, region, transparencyRating, resourceEfficiency, auditCompliance);
+        super(entityName, entityType, region, transparencyRating, resourceEfficiency, auditCompliance, summary, reportLink);
         this.fundedInstitutionsCount = fundedInstitutionsCount;  
     }
     //getter method to return the value

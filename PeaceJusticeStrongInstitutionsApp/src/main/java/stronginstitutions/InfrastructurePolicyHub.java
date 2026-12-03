@@ -72,24 +72,30 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         masterPolicies.clear();
         
         masterPolicies.add(new PolicyConsult(
-                "POL-01",
-                "Public Procurement Transparency Act",
-                "Requires public bodies to publish contract awards....",
-                "Link"
+            "Policy-01",
+            "Public Procurement Transparency Regulations (S.I. No. 284/2016)",
+            "Requires Irish public bodies to advertise tenders and publish contract awards openly to ensure fair competition and accountability.",
+            "https://www.gov.ie/en/office-of-government-procurement/collections/procurement-legislation/"
         ));
         masterPolicies.add(new PolicyConsult(
-                "POL-02",
-                "Public Procurement Transparency Act",
-                "Requires public bodies to publish contract awards....",
-                "Link"
+            "Policy-02",
+            "Open Data & Re-Use of Public Sector Information Directive (S.I. No. 376/2021)",
+            "Mandates that public sector bodies publish non-personal government datasets in open, reusable formats for public transparency.",
+            "https://www.gov.ie/en/department-of-public-expenditure-infrastructure-public-service-reform-and-digitalisation/policy-information/open-data-in-ireland/"
         ));
         masterPolicies.add(new PolicyConsult(
-                "POL-03",
-                "Public Procurement Transparency Act",
-                "Requires public bodies to publish contract awards....",
-                "Link"
+            "Policy-03",
+            "National Public Procurement Policy Framework & Circular 10/14",
+            "Requires public buyers to publish contract award details over €25,000 on eTenders and promotes SME access to public contracts.",
+            "https://data.gov.ie/organization/office-of-government-procurement"
         ));
+        masterPolicies.add(new PolicyConsult(
         
+            "Policy-04",
+            "Ireland National Public Procurement Strategy",
+            "Establishes national standards to simplify public tendering, improve oversight, and use public spending as a transparent policy tool.",
+            "https://www.gov.ie/en/department-of-public-expenditure-infrastructure-public-service-reform-and-digitalisation/press-releases/government-publishes-irelands-first-national-public-procurement-strategy/"
+        ));
     }
     
     //adds the policy data into the GUI cards

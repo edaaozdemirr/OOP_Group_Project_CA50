@@ -13,8 +13,8 @@ public class HealthcareBoard extends PublicEntity{
     
     public HealthcareBoard(String entityName, String entityType, String region, 
                                 double transparencyRating, double resourceEfficiency, 
-                                String auditCompliance, int activeHospitals){
-        super(entityName, entityType, region, transparencyRating, resourceEfficiency, auditCompliance);
+                                String auditCompliance, String summary, String reportLink, int activeHospitals){
+        super(entityName, entityType, region, transparencyRating, resourceEfficiency, auditCompliance, summary, reportLink);
         this.activeHospitals = activeHospitals;  
     }
     public int getActiveHospitals(){
