@@ -5,19 +5,27 @@
 package main;
 
 //importing the GUIs from the stronginstitutions java package
-import stronginstitutions.InstitutionViewerFrame;
-import stronginstitutions.InfrastructurePolicyHub;
-import stronginstitutions.AuditFeedbackForm;
-import globalPeace.PeaceBuilderInfoFrame;
+import java.util.ArrayList;
+
 import globalPeace.Donations;
+import globalPeace.PeaceBuilderInfoFrame;
 import justice.ActionGUI;
+import justice.Cases;
 import justice.CasesGUI;
+import justice.CasesNotes;
+import stronginstitutions.AuditFeedbackForm;
+import stronginstitutions.InfrastructurePolicyHub;
+import stronginstitutions.InstitutionViewerFrame;
+
 /**
  *
- * @author Nilantha
+ * @author Menomi
  */
 public class MainDashboard extends javax.swing.JFrame {
-    
+
+    private ArrayList<Cases> cases = new ArrayList<>();
+    private ArrayList<CasesNotes> notes = new ArrayList<>();
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainDashboard.class.getName());
 
     /**
@@ -154,7 +162,9 @@ public class MainDashboard extends javax.swing.JFrame {
         cardTitle.setVerticalAlignment(javax.swing.SwingConstants.TOP);
         cardTitle.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
 
+        cardDiscription.setEditable(false);
         cardDiscription.setColumns(20);
+        cardDiscription.setLineWrap(true);
         cardDiscription.setRows(5);
         jScrollPane5.setViewportView(cardDiscription);
 
@@ -217,7 +227,9 @@ public class MainDashboard extends javax.swing.JFrame {
         cardTitle3.setVerticalAlignment(javax.swing.SwingConstants.TOP);
         cardTitle3.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
 
+        cardDiscription3.setEditable(false);
         cardDiscription3.setColumns(20);
+        cardDiscription3.setLineWrap(true);
         cardDiscription3.setRows(5);
         jScrollPane6.setViewportView(cardDiscription3);
 
@@ -282,7 +294,9 @@ public class MainDashboard extends javax.swing.JFrame {
         cardTitle4.setVerticalAlignment(javax.swing.SwingConstants.TOP);
         cardTitle4.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
 
+        cardDiscription4.setEditable(false);
         cardDiscription4.setColumns(20);
+        cardDiscription4.setLineWrap(true);
         cardDiscription4.setRows(5);
         jScrollPane7.setViewportView(cardDiscription4);
 
@@ -291,17 +305,20 @@ public class MainDashboard extends javax.swing.JFrame {
         cardContent4Layout.setHorizontalGroup(
             cardContent4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(cardContent4Layout.createSequentialGroup()
-                .addGap(105, 105, 105)
-                .addComponent(cardBtn4)
-                .addGap(104, 104, Short.MAX_VALUE))
-            .addGroup(cardContent4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane7)
+                .addGroup(cardContent4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardContent4Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jScrollPane7, javax.swing.GroupLayout.DEFAULT_SIZE, 303, Short.MAX_VALUE))
+                    .addGroup(cardContent4Layout.createSequentialGroup()
+                        .addGroup(cardContent4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(cardContent4Layout.createSequentialGroup()
+                                .addGap(105, 105, 105)
+                                .addComponent(cardBtn4))
+                            .addGroup(cardContent4Layout.createSequentialGroup()
+                                .addGap(84, 84, 84)
+                                .addComponent(cardTitle4)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardContent4Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(cardTitle4)
-                .addGap(73, 73, 73))
         );
         cardContent4Layout.setVerticalGroup(
             cardContent4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -370,6 +387,7 @@ public class MainDashboard extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 //Connecting the sections from Strong Institutions (Menomi)
     //Make use of menuItem
+
     private void metricViewerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_metricViewerActionPerformed
         //Creating a new instance of the GUI 
         InstitutionViewerFrame viewerFrame = new InstitutionViewerFrame();
@@ -377,12 +395,14 @@ public class MainDashboard extends javax.swing.JFrame {
         this.dispose();      //closes the main dashboard
     }//GEN-LAST:event_metricViewerActionPerformed
     //The infastructure and Policy form section
+
     private void infastructurePolicyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_infastructurePolicyActionPerformed
         InfrastructurePolicyHub policyHub = new InfrastructurePolicyHub();
         policyHub.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_infastructurePolicyActionPerformed
     //Audit feedback form section
+
     private void auditFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_auditFeedbackActionPerformed
         AuditFeedbackForm feedbackForm = new AuditFeedbackForm();
         feedbackForm.setVisible(true);
