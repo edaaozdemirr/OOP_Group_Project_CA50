@@ -11,19 +11,41 @@ import stronginstitutions.AuditFeedbackForm;
 import stronginstitutions.InfrastructurePolicyHub;
 import javax.swing.JOptionPane;
 
+//for file manipulation
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+
+
 /**
  *
  * @author edaoz
  */
 public class ActionGUI extends javax.swing.JFrame {
     
+    // Stores submitted action assessments
+    private ArrayList<ActionSuggestion> assessmentList = new ArrayList<>();
+
+    // Save the assessment file to the user's Desktop
+    private static final File ACTION_STORAGE_FILE = new File(
+        System.getProperty("user.home"),
+        "Desktop" + File.separator + "action_assessments.txt"
+    );
+
+    // Next form number
+    private int nextFormNumber = 1;
+
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ActionGUI.class.getName());
 
-    /**
-     * Creates new form JusticeGUI
-     */
+
     public ActionGUI() {
         initComponents();
+        loadAssessmentsFromFile();
         
         // Immediate Danger checkboxes
         jCheckBox1.addActionListener(e -> {
@@ -59,6 +81,200 @@ public class ActionGUI extends javax.swing.JFrame {
             }
         });
     }
+    
+    
+    // Load saved assessments into the ArrayList
+    private void loadAssessmentsFromFile() {
+
+        File file = ACTION_STORAGE_FILE;
+
+        if (!file.exists()) {
+            return;
+        }
+
+        assessmentList.clear();
+        nextFormNumber = 1;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                if (!line.trim().isEmpty()) {
+
+                    try {
+                        ActionSuggestion assessment =
+                                ActionSuggestion.fromFileRecord(line);
+
+                        assessmentList.add(assessment);
+
+                        // Find the next available form number
+                        if (assessment.getFormNumber() >= nextFormNumber) {
+                            nextFormNumber = assessment.getFormNumber() + 1;
+                        }
+
+                    } catch (IllegalArgumentException ex) {
+                        System.out.println("Skipping invalid assessment record: " + line);
+                    }
+                }
+            }
+
+        } catch (IOException ex) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error loading assessments: " + ex.getMessage(),
+                    "File Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    // Save all assessments from the ArrayList into the same text file
+    private void saveAssessmentsToFile() {
+
+        try (BufferedWriter writer =
+                new BufferedWriter(new FileWriter(ACTION_STORAGE_FILE))) {
+
+            for (ActionSuggestion assessment : assessmentList) {
+
+                writer.write(assessment.toFileRecord());
+                writer.newLine();
+            }
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Assessments saved successfully!\n"
+                    + "Total forms saved: " + assessmentList.size()
+                    + "\nFile: " + ACTION_STORAGE_FILE,
+                    "Save Successful",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+        } catch (IOException ex) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error saving assessments: " + ex.getMessage(),
+                    "File Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    // Read the text file and display its contents in an organised format
+    private void viewAssessmentsFile() {
+
+        File file = ACTION_STORAGE_FILE;
+
+        if (!file.exists()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No assessment file exists yet. Please save your assessments first."
+            );
+            return;
+        }
+
+        StringBuilder content = new StringBuilder();
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                if (!line.trim().isEmpty()) {
+
+                    ActionSuggestion assessment =
+                            ActionSuggestion.fromFileRecord(line);
+
+                    content.append("====================================\n");
+                    content.append("       ACTION ASSESSMENT FORM ")
+                            .append(assessment.getFormNumber()).append("\n");
+                    content.append("====================================\n\n");
+
+                    content.append(assessment.getSummary());
+                    content.append("\n\n");
+                }
+            }
+
+            if (content.length() == 0) {
+                content.append("The assessment file is empty.");
+            }
+
+            // Display the records in a scrollable window
+            javax.swing.JTextArea textArea =
+                    new javax.swing.JTextArea(content.toString(), 20, 45);
+
+            textArea.setEditable(false);
+            textArea.setCaretPosition(0);
+
+            javax.swing.JScrollPane scrollPane =
+                    new javax.swing.JScrollPane(textArea);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    scrollPane,
+                    "Saved Action Assessments",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+        } catch (IOException | IllegalArgumentException ex) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error reading assessment file: " + ex.getMessage(),
+                    "File Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    // Clear the contents of the existing file
+    private void clearAssessmentsFile() {
+
+        int choice = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to permanently clear all saved assessments?",
+                "Clear Assessment File",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+        );
+
+        if (choice == JOptionPane.YES_OPTION) {
+
+            try (BufferedWriter writer =
+                    new BufferedWriter(new FileWriter(ACTION_STORAGE_FILE))) {
+
+                // An empty writer clears the existing file
+                // without deleting or renaming it.
+
+                // Clear the in-memory ArrayList as well
+                assessmentList.clear();
+
+                // Start form numbering again
+                nextFormNumber = 1;
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "The assessment file has been cleared successfully.",
+                        "File Cleared",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+
+            } catch (IOException ex) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Error clearing assessment file: " + ex.getMessage(),
+                        "File Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
+        }
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -106,6 +322,9 @@ public class ActionGUI extends javax.swing.JFrame {
         jTextField5 = new javax.swing.JTextField();
         jTextField6 = new javax.swing.JTextField();
         jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
         MenuBar = new javax.swing.JMenuBar();
         main = new javax.swing.JMenu();
         dashboard = new javax.swing.JMenuItem();
@@ -145,7 +364,6 @@ public class ActionGUI extends javax.swing.JFrame {
         jTextField4.setText("jTextField4");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1200, 800));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setText("TAKE ACTION FOR INJUSTICE");
@@ -210,6 +428,30 @@ public class ActionGUI extends javax.swing.JFrame {
         jButton2.setText("Home");
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
+        jButton3.setText("Save as file");
+        jButton3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jButton3MouseClicked(evt);
+            }
+        });
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+
+        jButton4.setText("View file");
+        jButton4.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jButton4MouseClicked(evt);
+            }
+        });
+        jButton4.addActionListener(this::jButton4ActionPerformed);
+
+        jButton5.setText("Clear file");
+        jButton5.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jButton5MouseClicked(evt);
+            }
+        });
+        jButton5.addActionListener(this::jButton5ActionPerformed);
+
         main.setText("Main");
 
         dashboard.setText("Main dashboard");
@@ -265,7 +507,13 @@ public class ActionGUI extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap()
+                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButton4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jButton5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jButton2)
                 .addGap(21, 21, 21))
             .addGroup(layout.createSequentialGroup()
@@ -371,7 +619,11 @@ public class ActionGUI extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(62, 62, 62)
-                        .addComponent(jButton2)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jButton2)
+                            .addComponent(jButton3)
+                            .addComponent(jButton4)
+                            .addComponent(jButton5))
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -399,51 +651,64 @@ public class ActionGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_jCheckBox3ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        String selectedProblem = jComboBox1.getSelectedItem().toString().toLowerCase().replace(" ", "_");
+       
+        String selectedProblem = jComboBox1.getSelectedItem()
+                .toString().toLowerCase().replace(" ", "_");
 
         if (selectedProblem.equals("harrasment")) {
             selectedProblem = "harassment";
         }
 
         String selectedPersonAction =
-            jComboBox2.getSelectedItem().toString().toLowerCase();
+                jComboBox2.getSelectedItem().toString().toLowerCase();
 
-        String selectedFrequency = jComboBox3.getSelectedItem().toString();
+        String selectedFrequency =
+                jComboBox3.getSelectedItem().toString();
 
         String selectedUrgency =
-            jComboBox4.getSelectedItem().toString().toLowerCase();
+                jComboBox4.getSelectedItem().toString().toLowerCase();
 
         boolean danger = jCheckBox1.isSelected();
         boolean willingToCommunicate = jCheckBox3.isSelected();
 
-        // Create the assessment object
+        // Create a new assessment object
         ActionSuggestion assessment = new ActionSuggestion();
 
-        // Send the GUI answers to ActionSuggestion
+        // Assign a unique form number
+        assessment.setFormNumber(nextFormNumber);
+
+        // Store the GUI answers
         assessment.setValues(
-            selectedProblem,
-            selectedPersonAction,
-            selectedFrequency,
-            danger,
-            willingToCommunicate,
-            selectedUrgency
+                selectedProblem,
+                selectedPersonAction,
+                selectedFrequency,
+                danger,
+                willingToCommunicate,
+                selectedUrgency
         );
 
-        // Calculate the result
+        // Calculate the assessment result
         assessment.calculateAssessment();
 
-        // Update the Action to Take field
-        String decision = assessment.getDecisionResult();
+        // Store the object in the ArrayList
+        assessmentList.add(assessment);
+
+        // Prepare the next form number
+        nextFormNumber++;
 
         // Display the result
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Assessment completed!\n\n"
-            + "Total Score: " + assessment.getTotalScore()
-            + "\nDecision: " + decision,
-            "Assessment Result",
-            javax.swing.JOptionPane.INFORMATION_MESSAGE
+        JOptionPane.showMessageDialog(
+                this,
+                "Assessment completed!\n\n"
+                + "Form Number: " + assessment.getFormNumber()
+                + "\nTotal Score: " + assessment.getTotalScore()
+                + "\nDecision: " + assessment.getDecisionResult()
+                + "\n\nClick Save as file to store it.",
+                "Assessment Result",
+                JOptionPane.INFORMATION_MESSAGE
         );
+        
+
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jFormattedTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFormattedTextField1ActionPerformed
@@ -537,6 +802,30 @@ public class ActionGUI extends javax.swing.JFrame {
     private void jCheckBox4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox4ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jCheckBox4ActionPerformed
+    
+    private void jButton3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton3MouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton3MouseClicked
+
+    private void jButton4MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton4MouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton4MouseClicked
+
+    private void jButton5MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton5MouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton5MouseClicked
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        saveAssessmentsToFile();
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        viewAssessmentsFile();
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        clearAssessmentsFile();
+    }//GEN-LAST:event_jButton5ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -577,6 +866,9 @@ public class ActionGUI extends javax.swing.JFrame {
     private javax.swing.JMenuItem info;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
     private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JCheckBox jCheckBox2;
     private javax.swing.JCheckBox jCheckBox3;

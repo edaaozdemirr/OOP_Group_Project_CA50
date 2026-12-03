@@ -4,6 +4,7 @@ stronginstitutions\AuditFeedbackForm.class
 justice\CasesGUI$12.class
 justice\CasesGUI$3.class
 stronginstitutions\InstitutionViewerFrame.class
+justice\ActionGUI$5.class
 stronginstitutions\PolicyConsult.class
 justice\CasesGUI$2.class
 justice\CasesGUI$8.class
@@ -14,8 +15,10 @@ justice\CasesGUI$5.class
 stronginstitutions\InfaProject.class
 justice\CasesGUI$6.class
 justice\CasesGUI$4.class
+justice\ActionGUI$4.class
 justice\CasesGUI$13.class
 stronginstitutions\reportable.class
+justice\ActionGUI$6.class
 justice\CasesGUI$11.class
 justice\CasesGUI$9.class
 stronginstitutions\HealthcareBoard.class

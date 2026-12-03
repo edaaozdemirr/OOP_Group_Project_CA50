@@ -3,6 +3,9 @@ package justice;
 
 public class ActionSuggestion implements Summarizable {
 
+    // Form identification
+    private int formNumber;
+
     // Assessment information
     private String problem;
     private String personAction;
@@ -15,21 +18,42 @@ public class ActionSuggestion implements Summarizable {
     private int totalScore;
     private String decisionResult;
 
-    // Constructor
+    // Default constructor
     public ActionSuggestion() {
-
+        formNumber = 0;
         problem = "";
         personAction = "";
         problemFrequency = "";
         immediateDanger = false;
         personWillingToCommunicate = false;
         urgencyLevel = "";
-
         totalScore = 0;
         decisionResult = "";
     }
 
-    // Storing the answers received from ActionGUI
+    // Constructor used when loading a saved assessment
+    public ActionSuggestion(int formNumber, String problem,
+            String personAction, String problemFrequency,
+            boolean immediateDanger, boolean personWillingToCommunicate,
+            String urgencyLevel, int totalScore, String decisionResult) {
+
+        this.formNumber = formNumber;
+        this.problem = problem;
+        this.personAction = personAction;
+        this.problemFrequency = problemFrequency;
+        this.immediateDanger = immediateDanger;
+        this.personWillingToCommunicate = personWillingToCommunicate;
+        this.urgencyLevel = urgencyLevel;
+        this.totalScore = totalScore;
+        this.decisionResult = decisionResult;
+    }
+
+    // Set the form number
+    public void setFormNumber(int formNumber) {
+        this.formNumber = formNumber;
+    }
+
+    // Store answers received from ActionGUI
     public void setValues(
             String problem,
             String personAction,
@@ -48,18 +72,16 @@ public class ActionSuggestion implements Summarizable {
         this.personWillingToCommunicate = personWillingToCommunicate;
         this.urgencyLevel = urgencyLevel.toLowerCase();
 
-        // Correct spelling
         if (this.problem.equals("harrasment")) {
             this.problem = "harassment";
         }
     }
 
-    // Calculating the assessment score
+    // Calculate the assessment score
     public void calculateAssessment() {
 
         totalScore = 0;
 
-        // 1. Check the type of problem
         if (problem.equals("fight")
                 || problem.equals("discrimination")
                 || problem.equals("harassment")
@@ -76,86 +98,105 @@ public class ActionSuggestion implements Summarizable {
         }
 
         if (personAction.equals("physical")) {
-
             totalScore -= 1;
-
         } else if (personAction.equals("none")) {
-
             totalScore += 1;
         }
 
         if (problemFrequency.equals("one_time")) {
-
             totalScore += 1;
-
         } else if (problemFrequency.equals("ongoing")
                 || problemFrequency.equals("repeated")) {
-
             totalScore -= 1;
         }
 
         if (personWillingToCommunicate) {
-
             totalScore += 1;
-
         } else {
-
             totalScore -= 1;
         }
 
         if (urgencyLevel.equals("low")) {
-
             totalScore += 1;
-
         } else if (urgencyLevel.equals("high")) {
-
             totalScore -= 1;
         }
 
         if (immediateDanger) {
-
             decisionResult = "Support Organisation Needed";
-
         } else if (totalScore > 0) {
-
             decisionResult = "Can Be Solved By Person";
-
         } else if (totalScore < 0) {
-
             decisionResult = "Support Organisation Needed";
-
         } else {
-
             decisionResult = "Needs Further Assessment";
         }
     }
 
-    // Returning the assessment summary
+    // Return a readable assessment summary
     @Override
     public String getSummary() {
 
-        return "Problem: " + problem
+        return "Problem: " + problem.replace("_", " ")
                 + "\nPerson Action: " + personAction
-                + "\nFrequency: " + problemFrequency
-                + "\nImmediate Danger: " + immediateDanger
+                + "\nFrequency: " + problemFrequency.replace("_", " ")
+                + "\nImmediate Danger: " + (immediateDanger ? "Yes" : "No")
                 + "\nWilling to Communicate: "
-                + personWillingToCommunicate
+                + (personWillingToCommunicate ? "Yes" : "No")
                 + "\nUrgency: " + urgencyLevel
                 + "\nTotal Score: " + totalScore
                 + "\nDecision: " + decisionResult;
     }
 
-    // Getter for the final decision
+    // Convert an assessment into one line for the text file
+    public String toFileRecord() {
+
+        return formNumber + "|"
+                + problem + "|"
+                + personAction + "|"
+                + problemFrequency + "|"
+                + immediateDanger + "|"
+                + personWillingToCommunicate + "|"
+                + urgencyLevel + "|"
+                + totalScore + "|"
+                + decisionResult;
+    }
+
+    // Reconstruct an assessment from one line in the text file
+    public static ActionSuggestion fromFileRecord(String line) {
+
+        String[] parts = line.split("\\|", -1);
+
+        if (parts.length != 9) {
+            throw new IllegalArgumentException("Invalid assessment record.");
+        }
+
+        return new ActionSuggestion(
+                Integer.parseInt(parts[0]),
+                parts[1],
+                parts[2],
+                parts[3],
+                Boolean.parseBoolean(parts[4]),
+                Boolean.parseBoolean(parts[5]),
+                parts[6],
+                Integer.parseInt(parts[7]),
+                parts[8]
+        );
+    }
+
+    // Getter methods
+    public int getFormNumber() {
+        return formNumber;
+    }
+
     public String getDecisionResult() {
         return decisionResult;
     }
 
-    // Getter for the assessment score
     public int getTotalScore() {
         return totalScore;
     }
 
-    // Getter methods for assessment information
     public String getProblem() {
         return problem;
     }
