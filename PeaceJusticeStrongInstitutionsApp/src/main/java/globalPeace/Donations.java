@@ -23,7 +23,7 @@ public class Donations extends javax.swing.JFrame {
     
     public Donations() {
         initComponents();
-        
+         
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -49,6 +49,7 @@ public class Donations extends javax.swing.JFrame {
         HomeBtn = new javax.swing.JButton();
         toQuiz = new javax.swing.JButton();
         infoBtn = new javax.swing.JButton();
+        print = new javax.swing.JButton();
         MenuBar = new javax.swing.JMenuBar();
         main = new javax.swing.JMenu();
         dashboard = new javax.swing.JMenuItem();
@@ -104,6 +105,9 @@ public class Donations extends javax.swing.JFrame {
 
         infoBtn.setText("Take to info");
         infoBtn.addActionListener(this::infoBtnActionPerformed);
+
+        print.setText("print");
+        print.addActionListener(this::printActionPerformed);
 
         main.setText("Main");
 
@@ -185,6 +189,8 @@ public class Donations extends javax.swing.JFrame {
                         .addComponent(Submit)
                         .addGap(52, 52, 52)
                         .addComponent(message, javax.swing.GroupLayout.PREFERRED_SIZE, 255, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(64, 64, 64)
+                        .addComponent(print)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(toQuiz)
                         .addGap(18, 18, 18)
@@ -229,7 +235,8 @@ public class Donations extends javax.swing.JFrame {
                             .addComponent(HomeBtn)
                             .addComponent(toQuiz)
                             .addComponent(Submit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(infoBtn))
+                            .addComponent(infoBtn)
+                            .addComponent(print))
                         .addGap(15, 15, 15))))
         );
 
@@ -297,6 +304,9 @@ public class Donations extends javax.swing.JFrame {
         message.setForeground(java.awt.Color.RED);
         return;
     }
+
+    int donation = Integer.parseInt(amount);
+    donationRecords.saveDonation(name, dob, donation);
 
     message.setText("Thank you for your donation!");
     message.setForeground(new java.awt.Color(0, 128, 0));
@@ -369,6 +379,17 @@ public class Donations extends javax.swing.JFrame {
     this.dispose();
     }//GEN-LAST:event_infoBtnActionPerformed
 
+    private void printActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_printActionPerformed
+        String records = donationRecords.getAllDonations();
+
+        javax.swing.JOptionPane.showMessageDialog(
+        this,
+        records,
+        "Donation Records",
+        javax.swing.JOptionPane.INFORMATION_MESSAGE
+        );
+    }//GEN-LAST:event_printActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -421,6 +442,7 @@ public class Donations extends javax.swing.JFrame {
     private javax.swing.JMenu main;
     private javax.swing.JLabel message;
     private javax.swing.JMenuItem metricViewer;
+    private javax.swing.JButton print;
     private javax.swing.JMenu strongInstitutions;
     private javax.swing.JButton toQuiz;
     // End of variables declaration//GEN-END:variables

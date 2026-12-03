@@ -15,7 +15,7 @@ stronginstitutions\AuditFeedback.class
 justice\HumanRightsCase.class
 stronginstitutions\reportable.class
 justice\Cases.class
-globalPeace\DonationRecords.class
+globalPeace\donationRecords.class
 stronginstitutions\HealthcareBoard.class
 stronginstitutions\StrongInstApp.class
 justice\CasesNotes.class
