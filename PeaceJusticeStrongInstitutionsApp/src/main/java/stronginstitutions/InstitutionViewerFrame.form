@@ -392,7 +392,7 @@
           <StringArray count="4">
             <StringItem index="0" value="All Types"/>
             <StringItem index="1" value="Healthcare Board"/>
-            <StringItem index="2" value="Education Board"/>
+            <StringItem index="2" value="Educational Authority"/>
             <StringItem index="3" value="Public Entity"/>
           </StringArray>
         </Property>

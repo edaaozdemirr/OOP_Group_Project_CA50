@@ -45,16 +45,35 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
             
             //all the master data displayed when filters are not added
             masterEntities.add(new HealthcareBoard(
-                    "Health Service Executive (HSE)" , "Healthcare Board" , "Ireland",
-                    7.4, 6.8, "Partially Compliant", 54
+                "Health Service Executive (HSE)" , "Healthcare Board" , "Ireland",
+                7.4, 6.8, "Partially Compliant", "Delivers Ireland's public health and social care services while reporting operational and audit performance.",
+                "https://www.hse.ie/eng/about/who/",54
+            ));
+            masterEntities.add(new HealthcareBoard(
+                "Health Information and Quality Authority (HIQA)", "Healthcare Board", "Ireland",
+                8.6, 8.1, "Compliant","Monitors safety and quality standards across Irish health and social care services and publishes inspection reports.",
+                "https://www.hiqa.ie/", 18
             ));
             masterEntities.add(new EducationalAuthority(
-                    "Higher Education Authority (HEA)" , "Educational Authority" , "Ireland",
-                    8.5, 8.2, "Compliant", 25
+                "Quality and Qualifications Ireland (QQI)", "Educational Authority", "Ireland",
+                8.3, 7.9, "Compliant", "Oversees funding, governance, and performance reporting for higher education institutions in Ireland.",
+                "https://hea.ie/",19
+            ));
+            masterEntities.add(new EducationalAuthority(
+                "Higher Education Authority (HEA)" , "Educational Authority" , "Ireland",
+                8.5, 8.2, "Compliant", "Promotes quality and accountability across Irish further and higher education qualifications and providers.",
+                "https://www.qqi.ie/",25
             ));
             masterEntities.add(new PublicEntity(
                     "Enviromantal Protection Agency (EPA)" , "Public Entity" , "Ireland",
-                    8.8, 8.4, "Compliant"
+                    8.8, 8.4, "Compliant","Protects and monitors Ireland's environment through licensing, enforcement, and public environmental data.",
+                    "https://www.epa.ie/"
+            ));
+            masterEntities.add(new PublicEntity(
+                "Office of the Comptroller and Auditor General (OCAG)", "Public Entity", "Ireland",
+                9.1, 8.7, "Compliant","Audits public expenditure and financial reporting across Irish government departments and state bodies.",
+                "https://www.audit.gov.ie/"
+        
             ));
             displayedEntities.addAll(masterEntities); //display the data into the table
     }
@@ -236,7 +255,7 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
         searchTextField.setText("Search by name\n");
         searchTextField.addActionListener(this::searchTextFieldActionPerformed);
 
-        typesBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Types", "Healthcare Board", "Education Board", "Public Entity" }));
+        typesBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Types", "Healthcare Board", "Educational Authority", "Public Entity" }));
         typesBox.addActionListener(this::typesBoxActionPerformed);
 
         regionsBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Regions", "Ireland", "European Union", " " }));

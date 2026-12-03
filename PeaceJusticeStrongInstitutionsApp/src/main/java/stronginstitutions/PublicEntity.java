@@ -18,7 +18,7 @@ public class PublicEntity implements reportable{
     protected String summary;
     protected String reportLink;
 
-    public PublicEntity(String entityName, String entityType, String region, double transparencyRating, double resourceEfficiency, String auditCompliance){
+    public PublicEntity(String entityName, String entityType, String region, double transparencyRating, double resourceEfficiency, String auditCompliance, String summary, String reportLink){
         this.entityName = entityName;
         this.entityType = entityType;
         this.region = region;
