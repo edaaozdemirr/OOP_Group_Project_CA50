@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package justice;
 
 import java.util.ArrayList;
@@ -110,7 +106,7 @@ public class CasesGUI extends javax.swing.JFrame {
         // Case 6
         jTextArea8.setText(casesList.get(5).getDescription());
         jTextField8.setText(casesList.get(5).getCaseLink());
-
+        jTextField9.setText("https://hudoc.echr.coe.int/  |  https://www.ucc.ie/en/tejp/traveller-law-database/");
     }
 
     private void filterCases() {
@@ -141,10 +137,26 @@ public class CasesGUI extends javax.swing.JFrame {
 
     public CasesGUI() {
         initComponents();
+        java.awt.Container originalContent = getContentPane();
+        javax.swing.JScrollPane pageScrollPane = new javax.swing.JScrollPane(originalContent);
+        pageScrollPane.setVerticalScrollBarPolicy(javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        pageScrollPane.setHorizontalScrollBarPolicy(javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        setContentPane(pageScrollPane);
 
         loadCases();
-
-        //buildCasesLayout();
+        displayCases();
+        jComboBox1.addActionListener(e -> filterCases());
+        jTextField9.setEditable(false);
+        jTextField9.setToolTipText("Click to choose HUDOC or the UCC Traveller Law Database");
+        jTextField9.addActionListener(this::jTextField9ActionPerformed);
+        jTextField9.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent evt) {
+                openDatabaseChooser();
+            }
+        });
+        for (javax.swing.JTextField field : new javax.swing.JTextField[] {jTextField1,jTextField2,jTextField5,jTextField6,jTextField7,jTextField8}) field.setEditable(false);
+        setSize(1100, 800);
+        setLocationRelativeTo(null);
     }
 
     private void openCaseLink(javax.swing.JTextField linkField) {
@@ -229,6 +241,8 @@ public class CasesGUI extends javax.swing.JFrame {
         jSeparator3 = new javax.swing.JSeparator();
         jButton17 = new javax.swing.JButton();
         actionBtn = new javax.swing.JButton();
+        jLabel18 = new javax.swing.JLabel();
+        jTextField9 = new javax.swing.JTextField();
         MenuBar = new javax.swing.JMenuBar();
         main = new javax.swing.JMenu();
         dashboard = new javax.swing.JMenuItem();
@@ -315,6 +329,7 @@ public class CasesGUI extends javax.swing.JFrame {
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jButton4.setText("Go to case");
+        jButton4.addActionListener(this::jButton4ActionPerformed);
 
         jLabel10.setText("Independent Newspapers v. Ireland\t");
 
@@ -341,6 +356,7 @@ public class CasesGUI extends javax.swing.JFrame {
         jLabel12.setText("CASE 4");
 
         jButton11.setText("Go to case");
+        jButton11.addActionListener(this::jButton11ActionPerformed);
 
         jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel13.setText("CASE 3");
@@ -355,6 +371,7 @@ public class CasesGUI extends javax.swing.JFrame {
         jScrollPane7.setViewportView(jTextArea7);
 
         jButton14.setText("Go to case");
+        jButton14.addActionListener(this::jButton14ActionPerformed);
 
         jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel15.setText("CASE 5");
@@ -372,12 +389,15 @@ public class CasesGUI extends javax.swing.JFrame {
         jScrollPane8.setViewportView(jTextArea8);
 
         jButton16.setText("Go to case");
+        jButton16.addActionListener(this::jButton16ActionPerformed);
 
         jButton17.setText("Home");
         jButton17.addActionListener(this::jButton17ActionPerformed);
 
         actionBtn.setText("Action");
         actionBtn.addActionListener(this::actionBtnActionPerformed);
+        jLabel18.setText("Find cases here:");
+        jTextField9.setText("HUDOC / UCC Traveller Law Database");
 
         main.setText("Main");
 
@@ -433,6 +453,12 @@ public class CasesGUI extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addComponent(jLabel18)
+                .addGap(18, 18, 18)
+                .addComponent(jTextField9, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
@@ -556,6 +582,10 @@ public class CasesGUI extends javax.swing.JFrame {
                 .addGap(14, 14, 14)
                 .addComponent(jLabel1)
                 .addGap(8, 8, 8)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel18)
+                    .addComponent(jTextField9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -731,12 +761,38 @@ public class CasesGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton17ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
+        openCaseLink(jTextField1);
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
-        // TODO add your handling code here:
+        openCaseLink(jTextField5);
     }//GEN-LAST:event_jButton9ActionPerformed
+
+    private void jTextField9ActionPerformed(java.awt.event.ActionEvent evt) {
+        openDatabaseChooser();
+    }
+
+    private void openDatabaseChooser() {
+        String[] choices = {"HUDOC", "UCC Traveller Law Database"};
+        int selected = javax.swing.JOptionPane.showOptionDialog(
+                this, "Choose a case-law database to open:", "Case-law databases",
+                javax.swing.JOptionPane.DEFAULT_OPTION, javax.swing.JOptionPane.INFORMATION_MESSAGE,
+                null, choices, choices[0]);
+        if (selected < 0) return;
+        String url = selected == 0
+                ? "https://hudoc.echr.coe.int/"
+                : "https://www.ucc.ie/en/tejp/traveller-law-database/";
+        try {
+            java.awt.Desktop.getDesktop().browse(new java.net.URI(url));
+        } catch (Exception ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Unable to open the selected database.");
+        }
+    }
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) { openCaseLink(jTextField2); }
+    private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) { openCaseLink(jTextField6); }
+    private void jButton14ActionPerformed(java.awt.event.ActionEvent evt) { openCaseLink(jTextField7); }
+    private void jButton16ActionPerformed(java.awt.event.ActionEvent evt) { openCaseLink(jTextField8); }
 
     private void actionBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_actionBtnActionPerformed
         ActionGUI actionForm = new ActionGUI();
@@ -799,6 +855,7 @@ public class CasesGUI extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -837,11 +894,10 @@ public class CasesGUI extends javax.swing.JFrame {
     private javax.swing.JTextField jTextField6;
     private javax.swing.JTextField jTextField7;
     private javax.swing.JTextField jTextField8;
+    private javax.swing.JTextField jTextField9;
     private javax.swing.JMenu justice;
     private javax.swing.JMenu main;
     private javax.swing.JMenuItem metricViewer;
     private javax.swing.JMenu strongInstitutions;
     // End of variables declaration//GEN-END:variables
 }
-
-

@@ -9,6 +9,7 @@ import globalPeace.PeaceBuilderInfoFrame;
 import stronginstitutions.InstitutionViewerFrame;
 import stronginstitutions.AuditFeedbackForm;
 import stronginstitutions.InfrastructurePolicyHub;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -23,6 +24,40 @@ public class ActionGUI extends javax.swing.JFrame {
      */
     public ActionGUI() {
         initComponents();
+        
+        // Immediate Danger checkboxes
+        jCheckBox1.addActionListener(e -> {
+            if (jCheckBox1.isSelected()) {
+                jCheckBox2.setSelected(false);
+            } else {
+                jCheckBox2.setSelected(true);
+            }
+        });
+
+        jCheckBox2.addActionListener(e -> {
+            if (jCheckBox2.isSelected()) {
+                jCheckBox1.setSelected(false);
+            } else {
+                jCheckBox1.setSelected(true);
+            }
+        });
+
+        // Communication checkboxes
+        jCheckBox3.addActionListener(e -> {
+            if (jCheckBox3.isSelected()) {
+                jCheckBox4.setSelected(false);
+            } else {
+                jCheckBox4.setSelected(true);
+            }
+        });
+
+        jCheckBox4.addActionListener(e -> {
+            if (jCheckBox4.isSelected()) {
+                jCheckBox3.setSelected(false);
+            } else {
+                jCheckBox3.setSelected(true);
+            }
+        });
     }
 
     /**
@@ -160,15 +195,24 @@ public class ActionGUI extends javax.swing.JFrame {
 
         jTextField3.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         jTextField3.setText("Can Be Solved By Person");
-        jTextField3.addActionListener(this::jTextField3ActionPerformed);
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel11.setText("Resource Links:");
 
-        jTextField5.setText("http:/link.com");
+        jTextField5.setText("https://www.flac.ie/");
+        jTextField5.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTextField5MouseClicked(evt);
+            }
+        });
         jTextField5.addActionListener(this::jTextField5ActionPerformed);
 
-        jTextField6.setText("http:/link2.com");
+        jTextField6.setText("https://www.crimevictimshelpline.ie/");
+        jTextField6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTextField6MouseClicked(evt);
+            }
+        });
         jTextField6.addActionListener(this::jTextField6ActionPerformed);
 
         jButton2.setText("Home");
@@ -374,23 +418,64 @@ public class ActionGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_jCheckBox3ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+        String selectedProblem = jComboBox1.getSelectedItem().toString().toLowerCase().replace(" ", "_");
 
-    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField3ActionPerformed
+        if (selectedProblem.equals("harrasment")) {
+            selectedProblem = "harassment";
+        }
+
+        String selectedPersonAction =
+            jComboBox2.getSelectedItem().toString().toLowerCase();
+
+        String selectedFrequency = jComboBox3.getSelectedItem().toString();
+
+        String selectedUrgency =
+            jComboBox4.getSelectedItem().toString().toLowerCase();
+
+        boolean danger = jCheckBox1.isSelected();
+        boolean willingToCommunicate = jCheckBox3.isSelected();
+
+        // Create the assessment object
+        ActionSuggestion assessment = new ActionSuggestion();
+
+        // Send the GUI answers to ActionSuggestion
+        assessment.setValues(
+            selectedProblem,
+            selectedPersonAction,
+            selectedFrequency,
+            danger,
+            willingToCommunicate,
+            selectedUrgency
+        );
+
+        // Calculate the result
+        assessment.calculateAssessment();
+
+        // Update the Action to Take field
+        String decision = assessment.getDecisionResult();
+        jTextField3.setText(decision);
+
+        // Display the result
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Assessment completed!\n\n"
+            + "Total Score: " + assessment.getTotalScore()
+            + "\nDecision: " + decision,
+            "Assessment Result",
+            javax.swing.JOptionPane.INFORMATION_MESSAGE
+        );
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jFormattedTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFormattedTextField1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jFormattedTextField1ActionPerformed
 
     private void jTextField5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField5ActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_jTextField5ActionPerformed
 
     private void jTextField6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField6ActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_jTextField6ActionPerformed
 
     private void dashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dashboardActionPerformed
@@ -453,6 +538,27 @@ public class ActionGUI extends javax.swing.JFrame {
         casesForm.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_casesBtnActionPerformed
+
+    private void jTextField5MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTextField5MouseClicked
+        try {
+            java.awt.Desktop.getDesktop().browse(
+                new java.net.URI(jTextField5.getText())
+            );
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,"Unable to open the website.");
+        }
+    }//GEN-LAST:event_jTextField5MouseClicked
+
+    private void jTextField6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTextField6MouseClicked
+        try {
+            java.awt.Desktop.getDesktop().browse(
+                new java.net.URI(jTextField6.getText())
+            );
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                "Unable to open the website.");
+        }
+    }//GEN-LAST:event_jTextField6MouseClicked
 
     /**
      * @param args the command line arguments

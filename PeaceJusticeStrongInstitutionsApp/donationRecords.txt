@@ -1,0 +1,3 @@
+name:"adalu waser" dob:"01022002" donation amount:"130$"
+name:"amy kolash" dob:"04012007" donation amount:"15$"
+name:"hadi iadh" dob:"03022005" donation amount:"43$"

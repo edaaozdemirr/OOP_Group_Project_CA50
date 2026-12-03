@@ -1,1 +1,5 @@
 /PeaceJusticeStrongInstitutionsApp/target/
+**/target/
+
+# Compiled Java files
+*.class
