@@ -226,7 +226,7 @@
                     <Container class="javax.swing.JPanel" name="imagePlaceholder">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="99" green="cc" red="ff" type="rgb"/>
+                          <Color blue="ff" green="99" red="ff" type="rgb"/>
                         </Property>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[300, 200]"/>
@@ -275,7 +275,7 @@
                                   <EmptySpace min="-2" pref="105" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="cardTitle" min="-2" max="-2" attributes="0"/>
-                                      <Component id="cardBtn" min="-2" max="-2" attributes="0"/>
+                                      <Component id="peaceBtn" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="85" pref="107" max="32767" attributes="0"/>
                               </Group>
@@ -293,19 +293,19 @@
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
                                   <Component id="jScrollPane5" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace pref="32" max="32767" attributes="0"/>
-                                  <Component id="cardBtn" min="-2" max="-2" attributes="0"/>
+                                  <Component id="peaceBtn" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
                       </Layout>
                       <SubComponents>
-                        <Component class="javax.swing.JButton" name="cardBtn">
+                        <Component class="javax.swing.JButton" name="peaceBtn">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Global Peace"/>
                           </Properties>
                           <Events>
-                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cardBtnActionPerformed"/>
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="peaceBtnActionPerformed"/>
                           </Events>
                         </Component>
                         <Component class="javax.swing.JLabel" name="cardTitle">
@@ -331,6 +331,7 @@
                                 <Property name="columns" type="int" value="20"/>
                                 <Property name="lineWrap" type="boolean" value="true"/>
                                 <Property name="rows" type="int" value="5"/>
+                                <Property name="text" type="java.lang.String" value="Supports peaceful, stable communities through &#xa;donations and peacebuilder resources, helping &#xa;advance global solidarity and conflict prevention."/>
                               </Properties>
                             </Component>
                           </SubComponents>
@@ -398,7 +399,7 @@
                               </Group>
                               <Group type="102" alignment="1" attributes="0">
                                   <EmptySpace max="32767" attributes="0"/>
-                                  <Component id="cardBtn3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="justiceBtn" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace min="-2" pref="115" max="-2" attributes="0"/>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
@@ -415,19 +416,19 @@
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
                                   <Component id="jScrollPane6" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace pref="32" max="32767" attributes="0"/>
-                                  <Component id="cardBtn3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="justiceBtn" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
                       </Layout>
                       <SubComponents>
-                        <Component class="javax.swing.JButton" name="cardBtn3">
+                        <Component class="javax.swing.JButton" name="justiceBtn">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Justice"/>
                           </Properties>
                           <Events>
-                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cardBtn3ActionPerformed"/>
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="justiceBtnActionPerformed"/>
                           </Events>
                         </Component>
                         <Component class="javax.swing.JLabel" name="cardTitle3">
@@ -453,6 +454,7 @@
                                 <Property name="columns" type="int" value="20"/>
                                 <Property name="lineWrap" type="boolean" value="true"/>
                                 <Property name="rows" type="int" value="5"/>
+                                <Property name="text" type="java.lang.String" value="Promotes fair accountability and equal access to rights by letting users explore legal cases and take &#xa;meaningful civic action."/>
                               </Properties>
                             </Component>
                           </SubComponents>
@@ -523,7 +525,7 @@
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" alignment="0" attributes="0">
                                                   <EmptySpace min="-2" pref="105" max="-2" attributes="0"/>
-                                                  <Component id="cardBtn4" min="-2" max="-2" attributes="0"/>
+                                                  <Component id="stgInstBtn" min="-2" max="-2" attributes="0"/>
                                               </Group>
                                               <Group type="102" alignment="0" attributes="0">
                                                   <EmptySpace min="-2" pref="84" max="-2" attributes="0"/>
@@ -544,19 +546,19 @@
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
                                   <Component id="jScrollPane7" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace pref="32" max="32767" attributes="0"/>
-                                  <Component id="cardBtn4" min="-2" max="-2" attributes="0"/>
+                                  <Component id="stgInstBtn" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
                       </Layout>
                       <SubComponents>
-                        <Component class="javax.swing.JButton" name="cardBtn4">
+                        <Component class="javax.swing.JButton" name="stgInstBtn">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Strong Institutions"/>
                           </Properties>
                           <Events>
-                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cardBtn4ActionPerformed"/>
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="stgInstBtnActionPerformed"/>
                           </Events>
                         </Component>
                         <Component class="javax.swing.JLabel" name="cardTitle4">
@@ -582,6 +584,7 @@
                                 <Property name="columns" type="int" value="20"/>
                                 <Property name="lineWrap" type="boolean" value="true"/>
                                 <Property name="rows" type="int" value="5"/>
+                                <Property name="text" type="java.lang.String" value="Tracks public institution performance, User&#xa;feedback and infrastructure projects to promote &#xa;transparency and accountability."/>
                               </Properties>
                             </Component>
                           </SubComponents>

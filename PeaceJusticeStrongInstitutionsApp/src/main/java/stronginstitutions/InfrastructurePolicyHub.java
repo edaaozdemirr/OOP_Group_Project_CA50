@@ -449,7 +449,9 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         applyFiltersBtn = new javax.swing.JButton();
         clearBtn = new javax.swing.JButton();
         panelFooter = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
+        homeBtn = new javax.swing.JButton();
+        feedbackBtn = new javax.swing.JButton();
+        instBtn = new javax.swing.JButton();
         panelPolicy = new javax.swing.JPanel();
         policyHeader = new javax.swing.JPanel();
         policyLbl = new javax.swing.JLabel();
@@ -649,31 +651,44 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addGroup(panelFiltersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(addBtn)
                     .addComponent(applyFiltersBtn))
-                .addContainerGap(477, Short.MAX_VALUE))
+                .addContainerGap(478, Short.MAX_VALUE))
         );
 
         getContentPane().add(panelFilters, java.awt.BorderLayout.LINE_START);
 
-        panelFooter.setBackground(new java.awt.Color(204, 255, 255));
+        panelFooter.setBackground(new java.awt.Color(204, 204, 204));
         panelFooter.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
-        jButton1.setText("Home");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        homeBtn.setText("Home");
+        homeBtn.addActionListener(this::homeBtnActionPerformed);
+
+        feedbackBtn.setText("Feedback form");
+        feedbackBtn.addActionListener(this::feedbackBtnActionPerformed);
+
+        instBtn.setText("Institution viewer");
+        instBtn.addActionListener(this::instBtnActionPerformed);
 
         javax.swing.GroupLayout panelFooterLayout = new javax.swing.GroupLayout(panelFooter);
         panelFooter.setLayout(panelFooterLayout);
         panelFooterLayout.setHorizontalGroup(
             panelFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelFooterLayout.createSequentialGroup()
-                .addContainerGap(1206, Short.MAX_VALUE)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(809, Short.MAX_VALUE)
+                .addComponent(feedbackBtn)
+                .addGap(49, 49, 49)
+                .addComponent(instBtn)
+                .addGap(122, 122, 122)
+                .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(111, 111, 111))
         );
         panelFooterLayout.setVerticalGroup(
             panelFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelFooterLayout.createSequentialGroup()
                 .addGap(19, 19, 19)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(panelFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(feedbackBtn)
+                    .addComponent(instBtn))
                 .addContainerGap(42, Short.MAX_VALUE))
         );
 
@@ -681,6 +696,10 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         panelPolicy.setBackground(new java.awt.Color(204, 204, 204));
 
+        policyHeader.setBackground(new java.awt.Color(204, 204, 204));
+
+        policyLbl.setBackground(new java.awt.Color(153, 255, 153));
+        policyLbl.setFont(new java.awt.Font("Segoe UI Light", 1, 18)); // NOI18N
         policyLbl.setText("Policy Consultations");
 
         deleteBtn.setText("Delete Policy");
@@ -690,12 +709,15 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         policyHeader.setLayout(policyHeaderLayout);
         policyHeaderLayout.setHorizontalGroup(
             policyHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, policyHeaderLayout.createSequentialGroup()
+            .addGroup(policyHeaderLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(policyHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(policyLbl)
-                    .addComponent(deleteBtn))
-                .addGap(57, 57, 57))
+                .addGroup(policyHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, policyHeaderLayout.createSequentialGroup()
+                        .addComponent(deleteBtn)
+                        .addGap(57, 57, 57))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, policyHeaderLayout.createSequentialGroup()
+                        .addComponent(policyLbl)
+                        .addGap(30, 30, 30))))
         );
         policyHeaderLayout.setVerticalGroup(
             policyHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -704,10 +726,12 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addComponent(policyLbl)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(deleteBtn)
-                .addContainerGap(14, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         consultationPanel.setLayout(new javax.swing.BoxLayout(consultationPanel, javax.swing.BoxLayout.Y_AXIS));
+
+        policyCard1.setBackground(new java.awt.Color(0, 153, 51));
 
         openLbl.setText("Open");
 
@@ -727,7 +751,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addGroup(policyCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(policyCard1Layout.createSequentialGroup()
                         .addComponent(openLbl)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 90, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 93, Short.MAX_VALUE)
                         .addComponent(titleLbl))
                     .addGroup(policyCard1Layout.createSequentialGroup()
                         .addGap(5, 5, 5)
@@ -755,6 +779,8 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         consultationPanel.add(policyCard1);
 
+        policyCard2.setBackground(new java.awt.Color(0, 153, 51));
+
         openLbl1.setText("Open");
 
         titleLbl1.setText("Close in 18 days");
@@ -773,7 +799,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addGroup(policyCard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(policyCard2Layout.createSequentialGroup()
                         .addComponent(openLbl1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 90, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 93, Short.MAX_VALUE)
                         .addComponent(titleLbl1))
                     .addGroup(policyCard2Layout.createSequentialGroup()
                         .addGap(5, 5, 5)
@@ -801,6 +827,8 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         consultationPanel.add(policyCard2);
 
+        policyCard3.setBackground(new java.awt.Color(0, 153, 51));
+
         openLbl2.setText("Open");
 
         titleLbl2.setText("Close in 18 days");
@@ -819,7 +847,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                 .addGroup(policyCard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(policyCard3Layout.createSequentialGroup()
                         .addComponent(openLbl2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 90, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 93, Short.MAX_VALUE)
                         .addComponent(titleLbl2))
                     .addGroup(policyCard3Layout.createSequentialGroup()
                         .addGap(5, 5, 5)
@@ -874,6 +902,9 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         panelProjects.setBackground(new java.awt.Color(204, 204, 204));
         panelProjects.setLayout(new java.awt.BorderLayout());
 
+        headerPanel.setBackground(new java.awt.Color(204, 204, 204));
+
+        infasLbl.setFont(new java.awt.Font("Segoe UI Light", 1, 24)); // NOI18N
         infasLbl.setText("Infastructure Projects");
 
         javax.swing.GroupLayout headerPanelLayout = new javax.swing.GroupLayout(headerPanel);
@@ -881,22 +912,24 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         headerPanelLayout.setHorizontalGroup(
             headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(headerPanelLayout.createSequentialGroup()
-                .addGap(17, 17, 17)
-                .addComponent(infasLbl)
-                .addContainerGap(881, Short.MAX_VALUE))
+                .addGap(27, 27, 27)
+                .addComponent(infasLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 254, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(728, Short.MAX_VALUE))
         );
         headerPanelLayout.setVerticalGroup(
             headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(headerPanelLayout.createSequentialGroup()
-                .addGap(22, 22, 22)
-                .addComponent(infasLbl)
-                .addContainerGap(62, Short.MAX_VALUE))
+                .addGap(28, 28, 28)
+                .addComponent(infasLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(34, Short.MAX_VALUE))
         );
 
         panelProjects.add(headerPanel, java.awt.BorderLayout.PAGE_START);
 
+        panelProjectList.setBackground(new java.awt.Color(0, 204, 51));
         panelProjectList.setLayout(new javax.swing.BoxLayout(panelProjectList, javax.swing.BoxLayout.Y_AXIS));
 
+        project1.setBackground(new java.awt.Color(0, 153, 51));
         project1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         project1.setMaximumSize(new java.awt.Dimension(32767, 200));
         project1.setMinimumSize(new java.awt.Dimension(300, 200));
@@ -973,6 +1006,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         panelProjectList.add(project1);
 
+        project2.setBackground(new java.awt.Color(0, 153, 51));
         project2.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         project2.setMaximumSize(new java.awt.Dimension(32767, 200));
         project2.setMinimumSize(new java.awt.Dimension(300, 200));
@@ -1024,7 +1058,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
                         .addGap(59, 59, 59)
                         .addComponent(dateLbl1))
                     .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(576, Short.MAX_VALUE))
+                .addContainerGap(570, Short.MAX_VALUE))
         );
         project2Layout.setVerticalGroup(
             project2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1049,6 +1083,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         panelProjectList.add(project2);
 
+        project3.setBackground(new java.awt.Color(0, 153, 51));
         project3.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         project3.setMaximumSize(new java.awt.Dimension(32767, 200));
         project3.setMinimumSize(new java.awt.Dimension(300, 200));
@@ -1125,6 +1160,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         panelProjectList.add(project3);
 
+        project4.setBackground(new java.awt.Color(0, 153, 51));
         project4.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         project4.setMaximumSize(new java.awt.Dimension(32767, 200));
         project4.setMinimumSize(new java.awt.Dimension(300, 200));
@@ -1201,6 +1237,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
 
         panelProjectList.add(project4);
 
+        projectsPagesBtn.setBackground(new java.awt.Color(0, 102, 0));
         projectsPagesBtn.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
         javax.swing.GroupLayout projectsPagesBtnLayout = new javax.swing.GroupLayout(projectsPagesBtn);
@@ -1211,7 +1248,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         );
         projectsPagesBtnLayout.setVerticalGroup(
             projectsPagesBtnLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
+            .addGap(0, 101, Short.MAX_VALUE)
         );
 
         panelProjectList.add(projectsPagesBtn);
@@ -1471,11 +1508,23 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_deleteBtnActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void homeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBtnActionPerformed
         MainDashboard mainDash = new MainDashboard();
         mainDash.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_homeBtnActionPerformed
+
+    private void feedbackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_feedbackBtnActionPerformed
+        AuditFeedbackForm feedbackForm = new AuditFeedbackForm();
+        feedbackForm.setVisible(true);
+        this.dispose(); 
+    }//GEN-LAST:event_feedbackBtnActionPerformed
+
+    private void instBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_instBtnActionPerformed
+        InstitutionViewerFrame viewerFrame = new InstitutionViewerFrame();
+        viewerFrame.setVisible(true); //Make the GUI frame visible on the screen
+        this.dispose();
+    }//GEN-LAST:event_instBtnActionPerformed
     // -- END OF BUTTONS FOR POLCIY CONSULT SECTION -- //
     /**
      * @param args the command line arguments
@@ -1531,11 +1580,13 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     private javax.swing.JTextArea descriptionArea2;
     private javax.swing.JTextArea descriptionArea3;
     private javax.swing.JMenuItem donations;
+    private javax.swing.JButton feedbackBtn;
     private javax.swing.JLabel filterBudgetLbl;
     private javax.swing.JLabel filterLocationLbl;
     private javax.swing.JLabel filtersLbl;
     private javax.swing.JMenu globalPeace;
     private javax.swing.JPanel headerPanel;
+    private javax.swing.JButton homeBtn;
     private javax.swing.JPanel imgPlaceHolder;
     private javax.swing.JPanel imgPlaceHolder1;
     private javax.swing.JPanel imgPlaceHolder2;
@@ -1543,7 +1594,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     private javax.swing.JLabel infasLbl;
     private javax.swing.JMenuItem infastructurePolicy;
     private javax.swing.JMenuItem info;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton instBtn;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JScrollPane jScrollPane1;

@@ -15,6 +15,8 @@ public class PublicEntity implements reportable{
     protected double transparencyRating;
     protected double resourceEfficiency;
     protected String auditCompliance;
+    protected String summary;
+    protected String reportLink;
 
     public PublicEntity(String entityName, String entityType, String region, double transparencyRating, double resourceEfficiency, String auditCompliance){
         this.entityName = entityName;
@@ -23,6 +25,9 @@ public class PublicEntity implements reportable{
         this.transparencyRating = transparencyRating;
         this.resourceEfficiency = resourceEfficiency;
         this.auditCompliance = auditCompliance;
+        this.summary = summary;
+        this.reportLink = reportLink;
+    
     }
     
     public String getEntityName(){return entityName;}
@@ -31,11 +36,13 @@ public class PublicEntity implements reportable{
     public double getTransparencyRating(){return transparencyRating;}
     public double getResourceEfficiency(){return resourceEfficiency;}
     public String getAuditCompliance(){return auditCompliance;}
+    public String getSummary() {return summary;}
+    public String getReportLink(){return reportLink;}
     
     @Override
     public String getReport(){
     
-        return "Entity: " + entityName + "[" + entityType + "] - Region: " + region + "\nTransparency: " + transparencyRating + " | Compliance: " + auditCompliance;
+        return "Entity: " + entityName + "[" + entityType + "]" + "\n" + "Region: "  + region + "\nTransparency: " + transparencyRating + " | Compliance: " + auditCompliance + "\n" + "Summary: " + summary + "\n" + "Reference Link: " + reportLink;
     
     }
 

@@ -53,21 +53,21 @@ public class MainDashboard extends javax.swing.JFrame {
         card1 = new javax.swing.JPanel();
         imagePlaceholder = new javax.swing.JPanel();
         cardContent = new javax.swing.JPanel();
-        cardBtn = new javax.swing.JButton();
+        peaceBtn = new javax.swing.JButton();
         cardTitle = new javax.swing.JLabel();
         jScrollPane5 = new javax.swing.JScrollPane();
         cardDiscription = new javax.swing.JTextArea();
         card2 = new javax.swing.JPanel();
         imagePlaceholder3 = new javax.swing.JPanel();
         cardContent3 = new javax.swing.JPanel();
-        cardBtn3 = new javax.swing.JButton();
+        justiceBtn = new javax.swing.JButton();
         cardTitle3 = new javax.swing.JLabel();
         jScrollPane6 = new javax.swing.JScrollPane();
         cardDiscription3 = new javax.swing.JTextArea();
         card3 = new javax.swing.JPanel();
         imagePlaceholder4 = new javax.swing.JPanel();
         cardContent4 = new javax.swing.JPanel();
-        cardBtn4 = new javax.swing.JButton();
+        stgInstBtn = new javax.swing.JButton();
         cardTitle4 = new javax.swing.JLabel();
         jScrollPane7 = new javax.swing.JScrollPane();
         cardDiscription4 = new javax.swing.JTextArea();
@@ -135,7 +135,7 @@ public class MainDashboard extends javax.swing.JFrame {
 
         card1.setLayout(new java.awt.BorderLayout());
 
-        imagePlaceholder.setBackground(new java.awt.Color(255, 204, 153));
+        imagePlaceholder.setBackground(new java.awt.Color(255, 153, 255));
         imagePlaceholder.setPreferredSize(new java.awt.Dimension(300, 200));
 
         javax.swing.GroupLayout imagePlaceholderLayout = new javax.swing.GroupLayout(imagePlaceholder);
@@ -154,8 +154,8 @@ public class MainDashboard extends javax.swing.JFrame {
         cardContent.setBackground(new java.awt.Color(255, 255, 255));
         cardContent.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        cardBtn.setText("Global Peace");
-        cardBtn.addActionListener(this::cardBtnActionPerformed);
+        peaceBtn.setText("Global Peace");
+        peaceBtn.addActionListener(this::peaceBtnActionPerformed);
 
         cardTitle.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         cardTitle.setText("Global Peace");
@@ -166,6 +166,7 @@ public class MainDashboard extends javax.swing.JFrame {
         cardDiscription.setColumns(20);
         cardDiscription.setLineWrap(true);
         cardDiscription.setRows(5);
+        cardDiscription.setText("Supports peaceful, stable communities through \ndonations and peacebuilder resources, helping \nadvance global solidarity and conflict prevention.");
         jScrollPane5.setViewportView(cardDiscription);
 
         javax.swing.GroupLayout cardContentLayout = new javax.swing.GroupLayout(cardContent);
@@ -176,7 +177,7 @@ public class MainDashboard extends javax.swing.JFrame {
                 .addGap(105, 105, 105)
                 .addGroup(cardContentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(cardTitle)
-                    .addComponent(cardBtn))
+                    .addComponent(peaceBtn))
                 .addGap(85, 107, Short.MAX_VALUE))
             .addGroup(cardContentLayout.createSequentialGroup()
                 .addContainerGap()
@@ -190,7 +191,7 @@ public class MainDashboard extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
-                .addComponent(cardBtn)
+                .addComponent(peaceBtn)
                 .addContainerGap())
         );
 
@@ -219,8 +220,8 @@ public class MainDashboard extends javax.swing.JFrame {
         cardContent3.setBackground(new java.awt.Color(255, 255, 255));
         cardContent3.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        cardBtn3.setText("Justice");
-        cardBtn3.addActionListener(this::cardBtn3ActionPerformed);
+        justiceBtn.setText("Justice");
+        justiceBtn.addActionListener(this::justiceBtnActionPerformed);
 
         cardTitle3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         cardTitle3.setText("Justice");
@@ -231,6 +232,7 @@ public class MainDashboard extends javax.swing.JFrame {
         cardDiscription3.setColumns(20);
         cardDiscription3.setLineWrap(true);
         cardDiscription3.setRows(5);
+        cardDiscription3.setText("Promotes fair accountability and equal access to rights by letting users explore legal cases and take \nmeaningful civic action.");
         jScrollPane6.setViewportView(cardDiscription3);
 
         javax.swing.GroupLayout cardContent3Layout = new javax.swing.GroupLayout(cardContent3);
@@ -243,7 +245,7 @@ public class MainDashboard extends javax.swing.JFrame {
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardContent3Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(cardBtn3)
+                .addComponent(justiceBtn)
                 .addGap(115, 115, 115))
             .addGroup(cardContent3Layout.createSequentialGroup()
                 .addGap(127, 127, 127)
@@ -257,7 +259,7 @@ public class MainDashboard extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
-                .addComponent(cardBtn3)
+                .addComponent(justiceBtn)
                 .addContainerGap())
         );
 
@@ -286,8 +288,8 @@ public class MainDashboard extends javax.swing.JFrame {
         cardContent4.setBackground(new java.awt.Color(255, 255, 255));
         cardContent4.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        cardBtn4.setText("Strong Institutions");
-        cardBtn4.addActionListener(this::cardBtn4ActionPerformed);
+        stgInstBtn.setText("Strong Institutions");
+        stgInstBtn.addActionListener(this::stgInstBtnActionPerformed);
 
         cardTitle4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         cardTitle4.setText("Strong Institutions");
@@ -298,6 +300,7 @@ public class MainDashboard extends javax.swing.JFrame {
         cardDiscription4.setColumns(20);
         cardDiscription4.setLineWrap(true);
         cardDiscription4.setRows(5);
+        cardDiscription4.setText("Tracks public institution performance, User\nfeedback and infrastructure projects to promote \ntransparency and accountability.");
         jScrollPane7.setViewportView(cardDiscription4);
 
         javax.swing.GroupLayout cardContent4Layout = new javax.swing.GroupLayout(cardContent4);
@@ -313,7 +316,7 @@ public class MainDashboard extends javax.swing.JFrame {
                         .addGroup(cardContent4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(cardContent4Layout.createSequentialGroup()
                                 .addGap(105, 105, 105)
-                                .addComponent(cardBtn4))
+                                .addComponent(stgInstBtn))
                             .addGroup(cardContent4Layout.createSequentialGroup()
                                 .addGap(84, 84, 84)
                                 .addComponent(cardTitle4)))
@@ -327,7 +330,7 @@ public class MainDashboard extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
-                .addComponent(cardBtn4)
+                .addComponent(stgInstBtn)
                 .addContainerGap())
         );
 
@@ -433,23 +436,23 @@ public class MainDashboard extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_jMenuItem2ActionPerformed
 
-    private void cardBtn3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cardBtn3ActionPerformed
+    private void justiceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_justiceBtnActionPerformed
         ActionGUI actionForm = new ActionGUI();
         actionForm.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_cardBtn3ActionPerformed
+    }//GEN-LAST:event_justiceBtnActionPerformed
 
-    private void cardBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cardBtnActionPerformed
-        Donations donateForm = new Donations();
-        donateForm.setVisible(true);
+    private void peaceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_peaceBtnActionPerformed
+        PeaceBuilderInfoFrame PeaceInfoForm = new PeaceBuilderInfoFrame();
+        PeaceInfoForm.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_cardBtnActionPerformed
+    }//GEN-LAST:event_peaceBtnActionPerformed
 
-    private void cardBtn4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cardBtn4ActionPerformed
+    private void stgInstBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_stgInstBtnActionPerformed
         InstitutionViewerFrame viewerFrame = new InstitutionViewerFrame();
         viewerFrame.setVisible(true); //Make the GUI frame visible on the screen
         this.dispose();
-    }//GEN-LAST:event_cardBtn4ActionPerformed
+    }//GEN-LAST:event_stgInstBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -482,9 +485,6 @@ public class MainDashboard extends javax.swing.JFrame {
     private javax.swing.JPanel card1;
     private javax.swing.JPanel card2;
     private javax.swing.JPanel card3;
-    private javax.swing.JButton cardBtn;
-    private javax.swing.JButton cardBtn3;
-    private javax.swing.JButton cardBtn4;
     private javax.swing.JPanel cardContent;
     private javax.swing.JPanel cardContent3;
     private javax.swing.JPanel cardContent4;
@@ -510,10 +510,13 @@ public class MainDashboard extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane6;
     private javax.swing.JScrollPane jScrollPane7;
     private javax.swing.JMenu justice;
+    private javax.swing.JButton justiceBtn;
     private javax.swing.JPanel mainContentPanel;
     private javax.swing.JLabel mainDiscriptionLbl;
     private javax.swing.JLabel mainTitleLbl;
     private javax.swing.JMenuItem metricViewer;
+    private javax.swing.JButton peaceBtn;
+    private javax.swing.JButton stgInstBtn;
     private javax.swing.JMenu strongInstitutions;
     // End of variables declaration//GEN-END:variables
 }
