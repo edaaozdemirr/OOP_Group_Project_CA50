@@ -13,16 +13,14 @@ public class HealthcareBoard extends PublicEntity{
     
     public HealthcareBoard(String entityName, String entityType, String region, 
                                 double transparencyRating, double resourceEfficiency, 
-                                String auditCompliance, String summary, String reportLink, int activeHospitals){
-        super(entityName, entityType, region, transparencyRating, resourceEfficiency, auditCompliance, summary, reportLink);
+                                String auditCompliance, String summary,int activeHospitals){
+        super(entityName, entityType, region, transparencyRating, resourceEfficiency, auditCompliance, summary);
         this.activeHospitals = activeHospitals;  
     }
     public int getActiveHospitals(){
         return activeHospitals;
     }
-    public void setActiveHospitals(int activeHospitals){
-        this.activeHospitals = activeHospitals;
-    }
+    
     @Override
     public String getReport(){
         return super.getReport() + "\nActive Hospitals: " + activeHospitals;

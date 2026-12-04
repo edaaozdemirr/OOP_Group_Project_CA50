@@ -132,40 +132,7 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Deleted record: " + selected.getAuditId());
         }
     }
-    // Download all saved inputs + current unsaved form input to a chosen file
-    //private void downloadFeedbackIncludingCurrentInput() {
-        //JFileChooser chooser = new JFileChooser();
-        //chooser.setSelectedFile(new File("audit_feedback_export.txt"));
-
-        //if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
-            //File targetFile = chooser.getSelectedFile();
-            //StringBuilder report = new StringBuilder();
-            //report.append("=== SAVED AUDIT FEEDBACK ===\n\n");
-
-            //for (AuditFeedback item : feedbackList) {
-                //report.append(item.toFormattedBlock());
-            //}
-
-            //AuditFeedback current = readCurrentFormInput();
-            //if (hasCurrentInput(current)) {
-                //report.append("\n=== CURRENT FORM INPUT ===\n\n");
-                //report.append(current.toFormattedBlock());
-            //}
-
-            //try (BufferedWriter writer = new BufferedWriter(new FileWriter(targetFile))) {
-                //writer.write(report.toString());
-                //JOptionPane.showMessageDialog(this, "Exported feedback to:\n" + targetFile.getAbsolutePath());
-            //}catch (IOException ex) {
-                //JOptionPane.showMessageDialog(
-                        //this,
-                        //"Failed to download file: " + ex.getMessage(),
-                        //"Export Error",
-                        //JOptionPane.ERROR_MESSAGE
-                //);
-            //}
-        //}
-    //}
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -421,10 +388,12 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
     }//GEN-LAST:event_dateTFActionPerformed
 
     private void saveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveBtnActionPerformed
+        //calld when save btn is clicked
         AuditFeedback entry = readCurrentFormInput();
         if(entry.getAuditId().isEmpty() || entry.getCitizenName().isEmpty() || entry.getIssueDescription().isEmpty()){
             JOptionPane.showMessageDialog(
                     this,
+                    //error msg pop up 
                     "Please fill in Audit ID, Citizen Name, and Issue Description before saving.",
                     "Missing Information",
                     JOptionPane.WARNING_MESSAGE
@@ -434,6 +403,7 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
 
         feedbackList.add(entry);
         saveFeedbackListToFile();
+        //pop up msg for confirmation
         JOptionPane.showMessageDialog(this, "Audit feedback saved.");
     
     }//GEN-LAST:event_saveBtnActionPerformed
@@ -445,6 +415,7 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
         //to display msg if the ArrayList is empty
         StringBuilder sb = new StringBuilder();
         if(feedbackList.isEmpty()){
+            //check to see if array is populated
             sb.append("No saved audit feedback records yet.\n");
         }else{
             for(AuditFeedback item : feedbackList){
@@ -457,7 +428,7 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
         viewArea.setEditable(false);
         viewArea.setLineWrap(true);
         viewArea.setWrapStyleWord(true);
-
+        //build the option for the user to delete an entry
         Object[] options = {"Close", "Delete Entry"};
         int choice = JOptionPane.showOptionDialog(
                 this,
@@ -530,15 +501,17 @@ public class AuditFeedbackForm extends javax.swing.JFrame {
     
     //Clears the form input fields (adds the date format back)
     private void clearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBtnActionPerformed
+        //set the text fields for empty
         auditTF.setText("");
         nameTF.setText("");
         if(targetInstBox.getItemCount() > 0){
             targetInstBox.setSelectedIndex(0);
         }
         issueDisTF.setText("");
-        dateTF.setText("DD-MM-YYYY");
+        
     }
-
+    
+    //file saving
     private String escapePipe(String text){
         if(text == null) {
             return "";

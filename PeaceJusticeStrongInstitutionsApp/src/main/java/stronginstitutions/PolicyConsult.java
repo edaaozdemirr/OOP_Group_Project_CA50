@@ -9,11 +9,13 @@ package stronginstitutions;
  * @author Menomi
  */
 public class PolicyConsult {
+    //variables
     private String id;
     private String title;
     private String summary;
     private String referenceLinks;
     
+    //constructor
     public PolicyConsult(String id, String title, String summary, String referenceLinks){
         this.id = id;
         this.title = title;
@@ -21,6 +23,7 @@ public class PolicyConsult {
         this.referenceLinks = referenceLinks;
     
     }
+    //get methods
     public String getId(){
         return id;
     }
