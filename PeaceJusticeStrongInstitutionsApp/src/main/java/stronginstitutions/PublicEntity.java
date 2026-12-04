@@ -16,9 +16,9 @@ public class PublicEntity implements reportable{
     protected double resourceEfficiency;
     protected String auditCompliance;
     protected String summary;
-    protected String reportLink;
-
-    public PublicEntity(String entityName, String entityType, String region, double transparencyRating, double resourceEfficiency, String auditCompliance, String summary, String reportLink){
+  
+    //constructor
+    public PublicEntity(String entityName, String entityType, String region, double transparencyRating, double resourceEfficiency, String auditCompliance, String summary){
         this.entityName = entityName;
         this.entityType = entityType;
         this.region = region;
@@ -26,10 +26,11 @@ public class PublicEntity implements reportable{
         this.resourceEfficiency = resourceEfficiency;
         this.auditCompliance = auditCompliance;
         this.summary = summary;
-        this.reportLink = reportLink;
+        
     
     }
     
+    //get methods
     public String getEntityName(){return entityName;}
     public String getEntityType(){return entityType;}
     public String getRegion(){return region;}
@@ -37,12 +38,12 @@ public class PublicEntity implements reportable{
     public double getResourceEfficiency(){return resourceEfficiency;}
     public String getAuditCompliance(){return auditCompliance;}
     public String getSummary() {return summary;}
-    public String getReportLink(){return reportLink;}
     
+    //No set methods because the user is not allowed to edit any information
     @Override
     public String getReport(){
     
-        return "Entity: " + entityName + "[" + entityType + "]" + "\n" + "Region: "  + region + "\nTransparency: " + transparencyRating + " | Compliance: " + auditCompliance + "\n" + "Summary: " + summary + "\n" + "Reference Link: " + reportLink;
+        return "Entity: " + entityName + "[" + entityType + "]" + "\n" + "Region: "  + region + "\nTransparency: " + transparencyRating + " | Compliance: " + auditCompliance + "\n" + "Summary: " + summary;
     
     }
 

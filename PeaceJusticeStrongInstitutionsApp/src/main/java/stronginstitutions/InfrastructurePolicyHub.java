@@ -45,6 +45,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
     
     private final ArrayList<InfaProject> masterProjects = new ArrayList<>();
     private final ArrayList<InfaProject> searchedProjects = new ArrayList<>();
+    //Local file storage for projects
     private static final String PROJECTS_STORAGE_FILE = "new_projects.txt";
     /**
      * Creates new form InfrastructurePolicyHub
@@ -56,7 +57,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         
         //projects section methods 
         loadProjectsFromFile();
-        //a button group so only radio button can be selected
+        //a button group so only one radio button can be selected
         policyRadionBtn.add(allStatus);
         policyRadionBtn.add(completed);
         policyRadionBtn.add(onGoing);
@@ -89,19 +90,14 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
             "Requires public buyers to publish contract award details over €25,000 on eTenders and promotes SME access to public contracts.",
             "https://data.gov.ie/organization/office-of-government-procurement"
         ));
-        masterPolicies.add(new PolicyConsult(
         
-            "Policy-04",
-            "Ireland National Public Procurement Strategy",
-            "Establishes national standards to simplify public tendering, improve oversight, and use public spending as a transparent policy tool.",
-            "https://www.gov.ie/en/department-of-public-expenditure-infrastructure-public-service-reform-and-digitalisation/press-releases/government-publishes-irelands-first-national-public-procurement-strategy/"
-        ));
     }
     
     //adds the policy data into the GUI cards
     private void syncPolicies(){
         if (masterPolicies.size() > 0){
-            policyTitle1.setText(masterPolicies.get(0).getTitle());
+            //sets each info into the corresponding placeholder in the GUI cards
+            policyTitle1.setText(masterPolicies.get(0).getTitle()); //the Title in fetched using the class get method and the info
             policyCard1.setVisible(true);
         }else{
             policyCard1.setVisible(false);
@@ -186,6 +182,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
             submissions.add(new ConsultSubmission(selectedPolicy.getTitle(), vote, comment));
             JOptionPane.showMessageDialog(
                     this,
+                    //final msg to disaply how many stored in the arrylist
                     "Submission recorded (" + vote + "). Total Sumissions: " + submissions.size()
             
             );
@@ -284,12 +281,14 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         }else{
             project4.setVisible(false);
         }
+        //only display 4 cards at a time. Rest displayed thru filtering
         
         panelProjectList.revalidate();
         panelProjectList.repaint();
         
     }
-    
+    //method for filtering projects
+    //similar to filtering in the table (metric viewer)
     private void filtering(){
         searchedProjects.clear();
         
@@ -393,18 +392,19 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
             String line;
             while((line = reader.readLine()) != null){
                 String[] parts = line.split("\\|", 7);
-                if(parts.length == 7){
+                if(parts.length == 7){ // there are 7 fields of information
                    double budget = 0.0;
                    try {
                         budget = Double.parseDouble(parts[6].trim());
                     } catch (NumberFormatException ignored) {
                     }
-                    masterProjects.add(new InfaProject(parts[0], parts[1], parts[2], parts[3], parts[4], parts[5], budget));
+                    masterProjects.add(new InfaProject(parts[0], parts[1], parts[2], parts[3], parts[4], parts[5], budget)); //budget is double
                 }
             }
         }catch(IOException ex){
             JOptionPane.showMessageDialog(
                     this,
+                    //catch error msg 
                     "Error loading Projects file: " + ex.getMessage(),
                     "File Error",
                     JOptionPane.ERROR_MESSAGE
@@ -415,7 +415,7 @@ public class InfrastructurePolicyHub extends javax.swing.JFrame {
         } else {
             searchedProjects.clear();
             searchedProjects.addAll(masterProjects);
-            syncProjectCards();
+            syncProjectCards(); //call sync card method to ensure all are formatted
         }
     }
     

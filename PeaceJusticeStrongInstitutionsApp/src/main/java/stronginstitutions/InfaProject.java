@@ -9,6 +9,7 @@ package stronginstitutions;
  * @author Menomi
  */
 public class InfaProject {
+    //defining variables
     private String title;
     private String status;
     private String location;
@@ -17,6 +18,7 @@ public class InfaProject {
     private String sector;
     private double budget;
     
+    //constructor
     public InfaProject(String title, String status, String location, String description, String type, String sector, double budget){
         this.title = title;
         this.status = status;
@@ -27,6 +29,7 @@ public class InfaProject {
         this.budget = budget;
     }
     
+    //get methods
     public String getTitle(){
         return title;
     }
@@ -50,6 +53,7 @@ public class InfaProject {
         return budget;
     }
     
+    //set methods (because users are allowed to adit or add a project)
     public void setTitle(String title) {
         this.title = title;
     }

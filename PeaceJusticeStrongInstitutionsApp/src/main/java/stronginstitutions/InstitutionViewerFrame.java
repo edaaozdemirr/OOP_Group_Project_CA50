@@ -47,34 +47,35 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
             masterEntities.add(new HealthcareBoard(
                 "Health Service Executive (HSE)" , "Healthcare Board" , "Ireland",
                 7.4, 6.8, "Partially Compliant", "Delivers Ireland's public health and social care services while reporting operational and audit performance.",
-                "https://www.hse.ie/eng/about/who/",54
+                54
             ));
             masterEntities.add(new HealthcareBoard(
                 "Health Information and Quality Authority (HIQA)", "Healthcare Board", "Ireland",
                 8.6, 8.1, "Compliant","Monitors safety and quality standards across Irish health and social care services and publishes inspection reports.",
-                "https://www.hiqa.ie/", 18
+                18
             ));
             masterEntities.add(new EducationalAuthority(
                 "Quality and Qualifications Ireland (QQI)", "Educational Authority", "Ireland",
                 8.3, 7.9, "Compliant", "Oversees funding, governance, and performance reporting for higher education institutions in Ireland.",
-                "https://hea.ie/",19
+                19
             ));
             masterEntities.add(new EducationalAuthority(
                 "Higher Education Authority (HEA)" , "Educational Authority" , "Ireland",
                 8.5, 8.2, "Compliant", "Promotes quality and accountability across Irish further and higher education qualifications and providers.",
-                "https://www.qqi.ie/",25
+                25
             ));
             masterEntities.add(new PublicEntity(
                     "Enviromantal Protection Agency (EPA)" , "Public Entity" , "Ireland",
-                    8.8, 8.4, "Compliant","Protects and monitors Ireland's environment through licensing, enforcement, and public environmental data.",
-                    "https://www.epa.ie/"
+                    8.8, 8.4, "Compliant","Protects and monitors Ireland's environment through licensing, enforcement, and public environmental data."
+                    
             ));
             masterEntities.add(new PublicEntity(
                 "Office of the Comptroller and Auditor General (OCAG)", "Public Entity", "Ireland",
-                9.1, 8.7, "Compliant","Audits public expenditure and financial reporting across Irish government departments and state bodies.",
-                "https://www.audit.gov.ie/"
+                9.1, 8.7, "Compliant","Audits public expenditure and financial reporting across Irish government departments and state bodies."
+                
         
             ));
+            //add all masterEntities data into displayedEntities (Useful in searching and filtering)
             displayedEntities.addAll(masterEntities); //display the data into the table
     }
     private void refreshTable(){
@@ -110,7 +111,7 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
         String selectedType = "All Types";
         if(typesBox.getSelectedItem() != null){
             selectedType = typesBox.getSelectedItem().toString().trim();
-        } //The filtering doesn't work for types need to check that
+        } 
         
         String selectedRegion = "All Regions";
         if(regionsBox.getSelectedItem() != null){
@@ -416,11 +417,14 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void viewReportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewReportBtnActionPerformed
-                                                   
+        // Display the info in a pop up when clicked
+        //takes the selected row of the table (onclick)
         int selectedRow = metricViewerTable.getSelectedRow();
+        //check to make sure a row is selected
         if (selectedRow < 0) {
             JOptionPane.showMessageDialog(
                     this,
+                    //error msg if a row is not selected
                     "Please select an institution from the table first.",
                     "No Institution Selected",
                     JOptionPane.WARNING_MESSAGE
@@ -436,7 +440,7 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
         area.setEditable(false);
         area.setLineWrap(true);
         area.setWrapStyleWord(true);
-
+        //display the full report
         JOptionPane.showMessageDialog(
                 this,
                 new JScrollPane(area),
