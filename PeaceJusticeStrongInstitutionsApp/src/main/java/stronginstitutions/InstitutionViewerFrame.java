@@ -3,6 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package stronginstitutions;
+
+//Other sources used:
+//https://netbeans.apache.org/tutorial/main/tutorials/nbm-crud/
+//https://stackoverflow.com/questions/54761901/how-to-create-a-search-bar-with-multiple-filters
+//https://www.codejava.net/java-se/swing/java-swing-example-for-searching-and-sorting-a-collection-of-objects-using-jlist
+//Presentation slides and teachers notes
+
 //imports for the menu (navigation)
 import globalPeace.Donations;
 import globalPeace.PeaceBuilderInfoFrame;
@@ -616,3 +623,4 @@ public class InstitutionViewerFrame extends javax.swing.JFrame {
     private javax.swing.JButton viewReportBtn;
     // End of variables declaration//GEN-END:variables
 }
+
