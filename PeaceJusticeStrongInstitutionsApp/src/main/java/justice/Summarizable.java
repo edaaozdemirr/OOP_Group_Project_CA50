@@ -1,3 +1,4 @@
+
 package justice;
 
 public interface Summarizable {

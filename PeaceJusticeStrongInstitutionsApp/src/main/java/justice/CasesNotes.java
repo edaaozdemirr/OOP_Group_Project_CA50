@@ -1,3 +1,4 @@
+
 package justice;
 
 public class CasesNotes {
@@ -7,11 +8,13 @@ public class CasesNotes {
     private int caseId;
 
     public CasesNotes(int noteId, String noteText, int caseId) {
+
         this.noteId = noteId;
         this.noteText = noteText;
         this.caseId = caseId;
     }
 
+    // Getter methods
     public int getNoteId() {
         return noteId;
     }
@@ -24,15 +27,34 @@ public class CasesNotes {
         return caseId;
     }
 
-    public void setNoteText(String noteText) { //update note text
-        this.noteText = noteText;
+    // Setter methods
+    public void setNoteId(int noteId) {
+        this.noteId = noteId;
     }
 
+    public void setNoteText(String noteText) {
+        if (noteText != null && !noteText.trim().isEmpty()) {
+            this.noteText = noteText;
+        }
+    }
+
+    public void setCaseId(int caseId) {
+        this.caseId = caseId;
+    }
+
+    // Display note information
     public String displayNote() {
-        return noteText;
+
+        return "Note ID: " + noteId
+                + "\nCase ID: " + caseId
+                + "\nNote: " + noteText;
     }
 
+    // Edit an existing note
     public void editNote(String newText) {
-        setNoteText(newText);
+
+        if (newText != null && !newText.trim().isEmpty()) {
+            this.noteText = newText;
+        }
     }
 }

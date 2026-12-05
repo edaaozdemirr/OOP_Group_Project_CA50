@@ -1,43 +1,83 @@
+
 package justice;
 
-public class Cases{
-    private int caseId; //case number
-    private String title; //case name
-    private String category; //general/human rights
-    private String description; // case info
-    private String caseLink; //URL to case
+public class Cases implements Summarizable {
 
-    public Cases(int caseId, String title, String category, String description, String caseLink){
+    private int caseId;
+    private String title;
+    private String category;
+    private String description;
+    private String caseLink;
+
+    public Cases(int caseId, String title, String category,
+                 String description, String caseLink) {
+
         this.caseId = caseId;
         this.title = title;
         this.category = category;
         this.description = description;
         this.caseLink = caseLink;
-
     }
-    public int getCaseId(){
+
+    // Getter methods
+    public int getCaseId() {
         return caseId;
     }
-    public String getTitle(){
+
+    public String getTitle() {
         return title;
     }
-    public String getCategory(){
+
+    public String getCategory() {
         return category;
     }
-    public String getDescription(){
+
+    public String getDescription() {
         return description;
     }
-    public String getCaseLink(){
+
+    public String getCaseLink() {
         return caseLink;
     }
-    public String displayCase(){
-        return "Case ID: " + getCaseId() + "\nCase Title: " + getTitle()
-        + "\nCase Category: " + getCategory() + "\nCase Description: " + getDescription()
-        + "\nCase Link: " + getCaseLink();
-    }
-    public String getSummary(){
-        return "Summary:\nCase Title: " + getTitle() + "\nCase Category: " + getCategory()
-        + "\nCase Description: " + getDescription();
 
+    // Setter methods
+    public void setCaseId(int caseId) {
+        this.caseId = caseId;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setCaseLink(String caseLink) {
+        this.caseLink = caseLink;
+    }
+
+    // Displaying case information
+    public String displayCase() {
+
+        return "Case ID: " + caseId
+                + "\nCase Title: " + title
+                + "\nCase Category: " + category
+                + "\nCase Description: " + description
+                + "\nCase Link: " + caseLink;
+    }
+
+    // Returning a summary using the Summarizable interface
+    @Override
+    public String getSummary() {
+
+        return "Summary:"
+                + "\nCase Title: " + title
+                + "\nCase Category: " + category
+                + "\nCase Description: " + description;
     }
 }
